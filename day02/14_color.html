@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        a{
+            color: #15370D;
+        }
+        .box{
+            width : 300px;
+            height : 100px;
+            text-align: center; /* 글자를 가운데 정렬*/
+            line-height: 100px; /* 글자의 높이를 늘려서 가운데로 맞추기*/
+            background-image: linear-gradient(45deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%);
+            color:brown;
+            border: 1px solid black;
+            
+        }
+        .box2{
+            width: 300px;
+            height: 100px;
+            text-align: center;
+            /* line-height: 100px; */
+            padding-top: 35px;
+            box-sizing: border-box;
+            /* background-image: linear-gradient(120deg, #d4fc79 0%, #96e6a1 100%); */
+            background-color: aquamarine;
+            color: #15370D;
+            border: 1px solid black;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+    <!-- 
+        색상 관련 속성
+        - color : 글자색
+        - background-color : 배경색
+        - border-color : 테두리색
+        
+        색상을 지정하는 방법
+        - 이미 지정된 이름을 사용하는 방법 : red, yellow, green 등
+        - 색상 코드표를 이용하는 방법 : 16진수 색상 코드
+        - 색상 팔레트를 사용
+          rgb(0,0,0) : 코드를 이용
+          rgba(0,0,0,0) : a 투명도 0~1(0.5 반투명)
+        - 그라디언트 : 여러 생상을 사용 (제공 사이트들 참고) : https://webgradients.com/
+
+        border-color : 선 색
+        - 선 두께, 선 모양, 선 색 => 한 세트로 설정
+        border : 두께 모양 색
+        border : 두께
+        border-style : 선모양
+        border-color : 색
+    -->
+    <div class="box">글자색</div>
+    <div class="box2">test</div>
+</body>
+</html>

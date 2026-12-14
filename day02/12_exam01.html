@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .naver{
+            width:100px;
+            height:30px;
+            color:palevioletred;
+            /*background: #e2f102;*/
+            display: inline;
+            font-size: 25pt;
+            font-family: 'Times New Roman', Times, serif;            
+        }
+        .go{
+            width:100px;
+            height:30px;
+            color:brown;
+            /*background-color: #4dbdf1;*/
+            display: inline;
+        }
+        .go>a{
+            color: #e2f102;
+        }
+        .youtube{
+            width:100px;
+            height:30px;
+            color:chartreuse;
+            
+        }
+    </style>
+</head>
+<body>
+    <a href="http://naver.com" target="_blank"><div class="naver">naver</div></a>
+    <div class="go"><a href="http://google.com" target="_blank">google</a></div>
+
+    <!-- 
+        naver. google, youtube div를 만들어 각 사이트에 연결되게 하고
+        각자 글자색 다르게 만들어 주기
+    -->
+<style>
+    a{
+        /* a태그에 선을 없애주는 방법 */
+        text-decoration: none;
+    }
+    a:hover{
+        text-decoration: underline;
+    }
+    a:link{
+        /*클릭전*/
+        color: black;
+    }
+    a:visited{
+        /*클릭 후*/
+        color:blueviolet;
+    }
+</style>        
+ <a href="http://naver.com" target="_blank"><div class="naver">naver</div></a>
+ <a href="http://google.com" target="_blank"><div class="go">google</div></a>
+ <a href="http://youtube.com" target="_blank"><div class="youtube">youtube</div></a>
+
+<style>
+    ol>li:nth-child(even){
+        color:blue;
+    }
+    ol>li:nth-child(3n){
+        color:brown;
+    }
+    ol>li:first-child, ol>li:last-child{
+        font-weight: 700;
+    }
+</style>
+
+ <ol>
+    <li>hello css!!!</li>
+    <li>hello css!!!</li>
+    <li>hello css!!!</li>
+    <li>hello css!!!</li>
+    <li>hello css!!!</li>
+    <li>hello css!!!</li>
+    <li>hello css!!!</li>
+    <li>hello css!!!</li>
+    <li>hello css!!!</li>
+    <li>hello css!!!</li>
+ </ol>
+</body>
+</html>

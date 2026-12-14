@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- #region 
+        border : 테두리
+        스타일, 두께, 색 => 같이 있어야 표현이 가능
+        border-radius : 테두리를 둥글게 
+
+        위(top) 아래(bottom) 왼쪽(left) 오른쪽(right) 다 별도 설정
+        border : 위 + 아래 + 왼쪽 + 오른쪽
+        border-??-style : 테두리 스타일
+        border-??-width : 두께
+        border-??-color : 색상
+        border-??-radius : 둥글게
+
+        box_shadow : 그림자
+        box-showdow : 수평 수직[번짐정도|그림자크기] 색상 [방향]
+        inset : 안쪽방향 그림자
+    --> 
+    <style>
+        @font-face {
+            font-family: BagelFatOne-Regular;
+            src: url(../font/Bagel_Fat_One/BagelFatOne-Regular.ttf);
+        }
+        @font-face {
+            font-family: GamjaFlower-Regular;
+            src: url(../font/Gamja_Flower/GamjaFlower-Regular.ttf);
+        }
+        .box1{
+            border: 1px solid rgb(54, 1, 1);
+            width: 100px;
+            height: 100px;
+            text-align: center;
+            line-height: 100px;
+            background-color: red;
+            border-top-right-radius: 50px;
+            border-top-left-radius: 50px;
+            border-bottom-right-radius: 50px;
+            border-bottom-left-radius: 50px; 
+            box-shadow: 2px 2px 4px #412001;
+            magin-top:5px;
+        }
+        .box2{
+            border: 1px solid rgb(77, 75, 2);
+            width: 100px;
+            height: 100px;
+            text-align: center;
+            line-height: 100px;
+            background-color: yellow;
+            border-top-right-radius: 50px;
+            border-top-left-radius: 50px;
+            border-bottom-right-radius: 50px;
+            border-bottom-left-radius: 50px;
+            /* box-shadow: 2px 2px 2px rgb(88, 88, 2); */
+            box-shadow:inset 2px 2px 6px rgb(88, 88, 2);
+            margin-top: 5px;
+            font-family: BagelFatOne-Regular;
+            font-weight: 700;
+            font-size: 25px;
+        }
+        .box3{
+            border: 1px solid rgb(8, 51, 2);
+            width: 100px;
+            height: 100px;
+            text-align: center;
+            line-height: 100px;
+            background-color: greenyellow;
+            border-top-right-radius: 50px;
+            border-top-left-radius: 50px;
+            border-bottom-right-radius: 50px;
+            border-bottom-left-radius: 50px; 
+            box-shadow: 2px 2px 4px rgb(1, 61, 1);
+            margin-top:5px;
+            font-family: GamjaFlower-Regular;
+            text-decoration: dotted;
+            font-size:25px;
+        }
+    </style>
+</head>
+<body>
+    <div class="box1">hello</div>    
+    <div class="box2">hello</div>    
+    <div class="box3">hello</div>
+</body>
+</html>
