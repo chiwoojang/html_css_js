@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .container{
+            width: 300px;
+            position: relative;
+            left: 50%;
+            transform:translate(-50%);
+            border: 1px solid black;
+            place-items: center;
+        }
+
+        .box{
+            width: 90%;
+            border: 3px solid black;
+            margin:5%;
+
+            text-align: center;
+            font-size: 30px;
+            font-weight: 700;
+        }        
+
+        .box1{
+            height: 50px;
+            align-content: center;
+
+        }
+        .box2{
+            height: 280px;
+            position: relative;
+            
+        }
+        .box3{
+            height: 50px;
+            align-content: center;
+        }
+        .square{
+            width: 100px;
+            height: 100px; 
+            position: absolute;  
+            box-shadow: 5px 5px 5px rgb(211, 209, 209);         
+        }
+        .square1{
+
+            left: 33%;
+            top: 33%;
+            background-color: red;
+            transform:translate(-50%,-50%);
+            z-index: 100;
+        }
+        .square2{
+            left: 50%;
+            top: 50%;
+            background-color: green;
+            transform:translate(-50%,-50%);
+            z-index: 90;
+        }
+        .square3{
+            left: 66%;
+            top: 66%;
+            background-color: blue;
+            transform:translate(-50%,-50%);
+            z-index: 80;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="box box1">텍스트</div>
+        <div class="box box2">
+            <div class="square square1"></div>
+            <div class="square square2"></div>
+            <div class="square square3"></div>
+        </div>
+        <div class="box box3">텍스트</div>
+    </div>
+
+</body>
+</html>

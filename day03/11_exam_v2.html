@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .p-box{
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .p-box::after{
+            content: "";
+            display: block;
+            clear:both;
+        }
+        .box{
+            width: calc(100% / 4);
+            height: 50px;
+            float: left;
+            border: 2px solid black;
+            text-align: center;
+            align-content: center;
+            box-sizing: border-box;
+            font-weight: 700;
+            font-size: 15px;
+        }
+        .box:hover{
+            background-color: yellow;
+            cursor: pointer;
+        }
+        .box + .box{
+            margin-left: -2px;
+        }
+        a{
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="p-box">
+        <div class="box"><a href="">menu1</a></div>
+        <div class="box"><a href="">menu2</a></div>
+        <div class="box"><a href="">menu3</a></div>
+        <div class="box end"><a href="">menu4</a></div>
+    </div>
+</body>
+</html>

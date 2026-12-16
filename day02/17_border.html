@@ -19,6 +19,8 @@
         box_shadow : 그림자
         box-showdow : 수평 수직[번짐정도|그림자크기] 색상 [방향]
         inset : 안쪽방향 그림자
+
+        https://inpa.tistory.com/
     --> 
     <style>
         @font-face {
@@ -29,60 +31,91 @@
             font-family: GamjaFlower-Regular;
             src: url(../font/Gamja_Flower/GamjaFlower-Regular.ttf);
         }
-        .box1{
+        /* 박스의 공통요소만 빼내서 부여, 나머지는 세부 box로 내려 보낼 수 있음 */
+        /* margin : 요소의 바깥쪽 여백 */
+        .box{
+            width:300px;
+            height: 50px;
+            line-height: 50px;
+            text-align: center;
             border: 1px solid rgb(54, 1, 1);
-            width: 100px;
+            box-shadow: 5px 5px 5px gray;
+            /* border-radius: 50%; */
+            /* border-radius : 10px; */
+            /* margin:10px; */
+        }
+        .box1{
+            /* border: 1px solid rgb(54, 1, 1); */
+            /* width: 100px;
             height: 100px;
             text-align: center;
-            line-height: 100px;
+            line-height: 100px; */
             background-color: red;
-            border-top-right-radius: 50px;
-            border-top-left-radius: 50px;
-            border-bottom-right-radius: 50px;
-            border-bottom-left-radius: 50px; 
-            box-shadow: 2px 2px 4px #412001;
-            magin-top:5px;
+            border: 1px solid rgb(105, 2, 2);
+            border-top-right-radius: 10px;
+            border-top-left-radius: 10px;
+            border-st
+            /* border-bottom-right-radius: 50px;
+            border-bottom-left-radius: 50px;  */
+            /* box-shadow: 2px 2px 4px #412001; */
+            /* magin-top:5px; */
+        }
+        .box1:hover{
+            /* width: 105px;
+            height:105px;
+            margin-top:10px;
+            border-width: 3px; */
+            background-color: rgba(255, 0, 0, 0.342);
+            
+            font-weight: 700;
+            font-size : 25px;
+            /* box-shadow: 5px 5px 5px gray; */
         }
         .box2{
-            border: 1px solid rgb(77, 75, 2);
-            width: 100px;
+            /* border: 1px solid rgb(77, 75, 2); */
+            /* width: 100px;
             height: 100px;
             text-align: center;
-            line-height: 100px;
+            line-height: 100px; */
             background-color: yellow;
-            border-top-right-radius: 50px;
+            border: 1px solid rgb(88, 83, 3);
+            /* border-top-right-radius: 50px;
             border-top-left-radius: 50px;
             border-bottom-right-radius: 50px;
-            border-bottom-left-radius: 50px;
+            border-bottom-left-radius: 50px; */
             /* box-shadow: 2px 2px 2px rgb(88, 88, 2); */
-            box-shadow:inset 2px 2px 6px rgb(88, 88, 2);
-            margin-top: 5px;
+            /* box-shadow:inset 2px 2px 6px rgb(88, 88, 2); */
+            /* margin-top: 5px; */
             font-family: BagelFatOne-Regular;
             font-weight: 700;
             font-size: 25px;
         }
         .box3{
-            border: 1px solid rgb(8, 51, 2);
-            width: 100px;
+            /* border: 1px solid rgb(8, 51, 2); */
+            /* width: 100px;
             height: 100px;
             text-align: center;
-            line-height: 100px;
+            line-height: 100px; */
             background-color: greenyellow;
-            border-top-right-radius: 50px;
-            border-top-left-radius: 50px;
-            border-bottom-right-radius: 50px;
-            border-bottom-left-radius: 50px; 
-            box-shadow: 2px 2px 4px rgb(1, 61, 1);
-            margin-top:5px;
+            border: 1px solid rgb(1, 70, 10);
+            /* border-top-right-radius: 50px;
+            border-top-left-radius: 50px; */
+            border-bottom-right-radius: 10px;
+            border-bottom-left-radius: 10px; 
+            /* box-shadow: 2px 2px 4px rgb(1, 61, 1); */
+            /* margin-top:5px; */
             font-family: GamjaFlower-Regular;
             text-decoration: dotted;
             font-size:25px;
         }
+        .line{
+            border-bottom: none;
+        }
     </style>
 </head>
 <body>
-    <div class="box1">hello</div>    
-    <div class="box2">hello</div>    
-    <div class="box3">hello</div>
+    <div class="box box1 line">hello</div>    
+    <div class="box box2 line">hello</div>    
+    <div class="box box3">hello</div>
 </body>
 </html>

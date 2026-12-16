@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .p-left{
+            width: 15%;
+            display: inline-block;
+            margin-right: 15px;
+            /* position:fixed; */
+            vertical-align: top;
+        }
+        .menu{
+            height: 40px;
+            line-height: 40px;
+            text-align: center;
+            background-color: rgb(219, 216, 216);
+            border: 1px solid black;
+            font-weight: 600;
+        }
+        .right{
+            width:70%;
+            height: 600px;
+            display: inline-block;
+            background-color: cyan;
+        }
+        .menu + .menu{
+            margin-top: -1px;
+            
+        }
+
+    </style>
+</head>
+<body>
+    <div class="p-left">
+        <div class="menu">menu1</div>
+        <div class="menu">menu2</div>
+        <div class="menu">menu3</div>
+        <div class="menu">menu4</div>
+    </div>
+    <div class="right">
+
+    </div>
+</body>
+</html>

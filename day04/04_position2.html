@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- #region 
+        1. p-box(h 150px) box(100*100px)
+        2. outer(300*300) -> inner(100*100)
+        transform : translate(x축, y축)
+    -->
+    <style>
+        .p-box{
+            height: 150px;
+            position: relative;
+            background-color: whitesmoke;
+            border: 1px solid black;
+            position : relative;
+        }
+        .p-box>.box{
+            width: 100px;
+            height: 100px;
+            border: 1px solid black;
+            background-color: yellow;
+            position: absolute;
+            top: calc(100% / 2 - 50px);
+            float: left;
+        }
+        .p-box>.box1{
+            /* float: left; */
+            position:absolute;
+            /* top : 25px; */
+            left : 25px;
+        }
+        .p-box>.box2{
+            /* float: calc(100% / 2); */
+            position: absolute;
+            /* top: 25px; */
+            left: calc(100% / 2 - 50px);
+        }
+        .p-box>.box3{
+            /* float: right; */
+            position: absolute;
+            /* top : 25px; */
+            right : 25px;
+        }
+        .outer{
+            width: 300px;
+            height: 300px;
+            border: 1px solid black;    
+            margin: 25px;   
+            position: relative;  
+            background-color: palegreen;   
+        }
+        .outer>.inner{
+            width: 100px;
+            height: 100px;
+            border: 1px solid black;
+            position: absolute;
+            /* top: calc(100% / 2 - 50px);
+            left: calc(100% / 2 - 50px);*/
+            background-color: greenyellow; 
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%,-50%);  /*  중간배치 자주 사용 translate 내부는 자기넓이, 높이 기준임*/
+        }
+    </style>
+</head>
+<body>
+    <div class="p-box">
+        <div class="box box1"></div>
+        <div class="box box2"></div>
+        <div class="box box3"></div>
+    </div>
+    <div class="outer">
+        <div class="inner"></div>
+    </div>
+</body>
+</html>

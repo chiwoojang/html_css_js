@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        table{
+            /* 부모의 70% table의 부모는 body */
+            width: 70%;
+            /* height: auto; */
+            border-collapse: collapse;
+        }
+        table th,td{
+            /* border: 1px dotted rgb(5, 5, 83); */
+            text-align: center;
+            padding: 10px;
+        }
+        .col-no{
+            width: 80px;
+        }
+        .col-title{
+            width: auto;
+        }
+        .col-name{
+            width: 150px;
+        }
+        .col-date{
+            width: 200px;
+        }
+        table>tbody>tr{
+            border-bottom: 1px dotted rgb(5, 5, 83);
+        }
+        table>thead>tr{
+            border-top: 2px solid rgb(5, 5, 83);            
+            border-bottom: 2px solid rgb(5, 5, 83); 
+            background-color: aquamarine;           
+        }
+        table>tbody>tr:last-child{            
+            border-bottom: 2px solid rgb(5, 5, 83);
+        }
+        table>tbody>tr:hover{
+            background-color: rgb(115, 87, 214);
+            color: white;
+            /* font-weight: 700; */
+        }
+
+    </style>
+</head>
+<body>
+    <table>
+        <colgroup>
+            <col class="col-no">
+            <col class="col-title">
+            <col class="col-name">
+            <col class="col-date">
+        </colgroup>
+        <thead>
+            <tr>
+                <th>번호</th>
+                <th>제목</th>
+                <th>작성자</th>
+                <th>날짜</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1</td>
+                <td>게시글 입니다.</td>
+                <td>홍길동</td>
+                <td>2026-04-27</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>게시글 입니다.</td>
+                <td>홍길동</td>
+                <td>2026-04-27</td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>게시글 입니다.</td>
+                <td>홍길동</td>
+                <td>2026-04-27</td>
+            </tr>
+            <tr>
+                <td>4</td>
+                <td>게시글 입니다.</td>
+                <td>홍길동</td>
+                <td>2026-04-27</td>
+            </tr>
+            <tr>
+                <td>5</td>
+                <td>게시글 입니다.</td>
+                <td>홍길동</td>
+                <td>2026-04-27</td>
+            </tr>
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="4">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-left-circle" viewBox="0 0 16 16">
+  <path fill-rule="evenodd" d="M1 8a7 7 0 1 0 14 0A7 7 0 0 0 1 8m15 0A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-4.5-.5a.5.5 0 0 1 0 1H5.707l2.147 2.146a.5.5 0 0 1-.708.708l-3-3a.5.5 0 0 1 0-.708l3-3a.5.5 0 1 1 .708.708L5.707 7.5z"/>
+</svg>
+                    1 &nbsp 2 &nbsp 3 &nbsp 4 &nbsp 5 &nbsp 6 &nbsp 7
+
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-right-circle" viewBox="0 0 16 16">
+  <path fill-rule="evenodd" d="M1 8a7 7 0 1 0 14 0A7 7 0 0 0 1 8m15 0A8 8 0 1 1 0 8a8 8 0 0 1 16 0M4.5 7.5a.5.5 0 0 0 0 1h5.793l-2.147 2.146a.5.5 0 0 0 .708.708l3-3a.5.5 0 0 0 0-.708l-3-3a.5.5 0 1 0-.708.708L10.293 7.5z"/>
+</svg>                    
+                </td>
+            </tr>
+        </tfoot>
+    </table>
+</body>
+</html>
