@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        @font-face {
+            font-family: BMJUA_ttf;
+            src: url(../font/BM-fonts-package/ttf/BMJUA_ttf.ttf);
+        }
+        body{
+            background-color: rgb(124, 206, 209);
+        }
+        .container{
+            width: 400px;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+        }
+        .b_font{
+            font-family: BMJUA_ttf;
+        }
+        .title{
+            margin-top: 50px;
+            font-size: 40px;
+            font-weight: 900;
+        }
+        .sub_title{
+            margin-top: 30px;
+            font-size: 30px;
+            font-weight: 900;
+
+        }
+        .food_container{
+            width: 70%;
+            /* margin-top: 30px; */
+            margin : 40px auto;
+            text-align: center;
+            background-color: white;
+            border-radius: 10px;
+            /* left : 50%;
+            transform:translatex(-50%); */
+
+        }
+        .f_info{
+            text-align: center;
+            padding: 5px;
+        }
+        .f_info>div{
+            margin-top: 10px;
+            box-sizing: border-box;
+            padding: 10px;
+        }
+        .f_image{
+            width: 100%;
+            height: 150px;
+            border-top-right-radius: 10px;
+            border-top-left-radius: 10px;
+            background-size: 100% auto;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .fi_title{
+            font-size : 25px;
+            font-weight: 700;
+        }
+        .fi_subtitle{
+            font-size: 15px;
+        }
+        .fi_price{
+            font-size:15px;
+        }
+        .fi_bill{
+    
+        }
+        .fi_bill>a{
+            text-decoration: none;
+            color: blue;
+        }
+        .food_container span.d_price{
+            text-decoration: line-through;
+        }
+        @keyframes round{
+            from{right:50px;}
+            /* 25%{right:250px;} */
+            50%{right:100%;}
+            /* 75%{right:65%;} */
+            to{right:50px;}
+        }
+        @keyframes turn{
+            from{}
+            50%{transform: scaleX(-1);}
+            to{transform: scaleX(1);}
+        }
+        .banner{
+            width: 150px;
+            height: 150px;
+            background-image: url(../image/baemin.jpg);
+            background-size: cover;
+            border-radius: 45px;
+            position: fixed;
+            bottom: 50px;
+            right:50px;
+            animation: round 10s infinite;
+            animation-timing-function: cubic-bezier(0.4, 0.15, 0.6, 1);
+            /* animation-direction: reverse; */
+            z-index: 10;
+        }
+        .img_01{
+            background-image: url(../image/food_01.jpg);
+        }        
+        .img_02{
+            background-image: url(../image/food_02.jpg);
+        }        
+        .img_03{
+            background-image: url(../image/food_03.jpg);
+        }        
+        .img_04{
+            background-image: url(../image/food_04.jpg);
+        }        
+        .img_05{
+            background-image: url(../image/food_05.jpg);
+        }        
+    </style>
+</head>
+<body>
+    <a href="#top">
+    <div class="banner"> </div>
+    </a>
+    <div class="container" id="top">
+        <div class="title b_font">
+            배달의 민족
+        </div>
+        <div class="sub_title b_font">
+            넌 배달할 때가 제일 멋있어
+        </div>
+
+        <div class="food_container">
+            <div class="f_image img_01"></div>
+            <div class="f_info">
+                <div class="fi_title b_font">환상 떡볶이</div>
+                <div class="fi_subtitle">
+                    주머니가 가벼운 당신의 마음을 꽉꽉 눌러드리는 착한 가격
+                </div>
+                <div class="fi_pri">
+                    <span class="d_price">25,000원</span> <sapn class="s_price">15,000원</sapn>
+                </div>
+                <div class="fi_bill">
+                    <a href="">바로 결제</a>
+                </div>
+            </div>
+        </div>
+        <div class="food_container">
+            <div class="f_image img_02"></div>
+            <div class="f_info">
+                <div class="fi_title b_font">불닭 짜장면</div>
+                <div class="fi_subtitle">
+                    화끈한 불닭소스에 저며드는 쫄깃한 면빨
+                </div>
+                <div class="fi_pri">
+                    <span class="d_price">23,000원</span> <sapn class="s_price">12,000원</sapn>
+                </div>
+                <div class="fi_bill">
+                    <a href="">바로 결제</a>
+                </div>
+            </div>
+        </div>
+        <div class="food_container">
+            <div class="f_image img_03"></div>
+            <div class="f_info">
+                <div class="fi_title b_font">통큰 통닭</div>
+                <div class="fi_subtitle">
+                    통 크게 한 마리 꽉꽉 눌러 담고, 넘치는 갓성비
+                </div>
+                <div class="fi_pri">
+                    <span class="d_price">35,000원</span> <sapn class="s_price">22,000원</sapn>
+                </div>
+                <div class="fi_bill">
+                    <a href="">바로 결제</a>
+                </div>
+            </div>
+        </div>
+        <div class="food_container">
+            <div class="f_image img_04"></div>
+            <div class="f_info">
+                <div class="fi_title b_font">만족이 족발</div>
+                <div class="fi_subtitle">
+                    한 번 드셔보시면 만족에 만족을 더한 족발의 하모니
+                </div>
+                <div class="fi_pri">
+                    <span class="d_price">45,000원</span> <sapn class="s_price">36,000원</sapn>
+                </div>
+                <div class="fi_bill">
+                    <a href="">바로 결제</a>
+                </div>
+            </div>
+        </div>
+        <div class="food_container">
+            <div class="f_image img_05"></div>
+            <div class="f_info">
+                <div class="fi_title b_font">룰루 마가리따 피자</div>
+                <div class="fi_subtitle">
+                    룰룰룰루~ 한 입만 먹어봐도 콧노래가 절로 나는 마가리따 피자
+                </div>
+                <div class="fi_pri">
+                    <span class="d_price">27,000원</span> <sapn class="s_price">18,000원</sapn>
+                </div>
+                <div class="fi_bill">
+                    <a href="">바로 결제</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

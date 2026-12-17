@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background-image : url(../image/background01.jpg);
+            background-size: cover;
+        }
+        .container{
+            height: 100px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+        }
+        .ci{
+            width: 300px;
+            text-align: center;
+            /* border: 1px solid rgb(233, 220, 220); */
+            font-size: 40px;
+            font-weight: 700;
+            color: white;
+        }
+        .menu{
+            width: 300px;
+            display: flex;
+            justify-content: space-around;
+            /* border: 1px solid white */
+            margin-right: 50px;
+        }
+        .menu>a{
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 700;
+            color: white;
+        }
+        .menu>a:hover{
+            text-decoration: underline;
+        }
+        .intro{
+            width: 800px;
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%,-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            flex-wrap: nowrap;
+        }
+        .intro>h3{
+            font-size: 70px;
+            color: white;
+            margin: 0;
+        }
+        .intro>.title{
+            font-size: 70px;
+            color: white;
+            margin: 0;
+            padding: 0;
+        }
+        .intro>.title#t2{
+            transform: translateY(-30px);
+        }
+        .intro>button{
+            width: 150px;
+            height: 50px;
+            font-size: 17px;
+            border: 1px solid black;
+            border-radius: 10px;
+            margin-top: 20px;
+            transition: 2s;
+            font-weight: 600;
+        }
+        .intro>button:hover{
+            background-color: rgb(7, 7, 131);
+            color: white;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="ci">
+            <h3>DESIGN</h3>
+        </div>
+        <div class="menu">
+            <a href="">HONE</a>
+            <a href="">LOGIN</a>
+            <a href="">SIGNUP</a>
+            <a href="">BOARD</a>
+        </div>
+    </div>
+    <div class="intro">
+        <div class="title" id="t1">Welcome to Front-End</div>
+        <div class="title" id="t2">World</div>
+        <button> Learn More </button>
+
+        
+    </div>
+    
+</body>
+</html>

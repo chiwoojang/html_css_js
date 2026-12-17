@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- <link rel="stylesheet" href="reset.css"> -->
+    <!-- #region 
+        외부 링크를 가져오는 방법
+        - link 태그를 이용하는 방법
+        - css import 하는 방법
+
+        - css 단위
+          px : pixel 
+          % : 부모기준 %
+          em : 배수 (부모 기준의 배수)
+          rem : root 배수 (문서값 기준 배수)
+          deg : 각도
+          vw : 모니터 기준 너비 (브라우저)
+          vh : 모니터 기준 높이 (브라우저)
+    -->
+    <style>
+        @import url(../day05/reset.css);
+        .container{
+            width: 100%;
+            /* 높이를 브라우저 전체 높이로 설정 */
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.03),rgba(0,0,0,0.6)), url(../image/background05.jpg);
+            background-size: cover;
+        }
+        .container>.navbar{
+            width: 90%;
+            margin: 0 auto;
+            height: 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .container h1{
+            color:white;
+            font-size: 2em;
+            font-weight: 700;
+        }
+        .container>.navbar>ul{
+            display: flex;
+            justify-content: space-between;
+        }
+        .container>.navbar>ul>li{
+            margin : 0 10px;
+        }
+        .container>.navbar>ul>li>a{
+            color: wheat;
+            font-weight: 700;
+        }
+        .container>.navbar>ul>li>a:hover{
+            color: rgb(173, 117, 12);
+            text-decoration: underline;
+        }
+        .container>.main{
+            position: absolute;
+            top:50%;
+            left:50%;
+            transform: translate(-50%,-50%);
+            text-align: center;
+            color: white;
+        }
+        .container>.main>h2{
+            font-size: 50px;
+            font-weight: 700;
+            margin-bottom: 40px;
+        }
+        .container>.main button{
+            border: 2px solid black;
+            font-size: 20px;
+            font-weight: 700;
+            padding: 15px 30px;
+            border-radius: 10px;
+            background-color: azure;
+            transition: 0.5s;
+        }
+        
+        .container>.main button:hover{
+            background-color: #830a0a;
+            color: white;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="navbar">
+            <h1>DESIGN</h1>
+            <ul>
+                <li><a href="">HOME</a></li>
+                <li><a href="">LOGIN</a></li>
+                <li><a href="">SIGNUP</a></li>
+                <li><a href="">BOARD</a></li>
+            </ul>
+        </div>
+        <div class="main">
+            <h2>Welcome to Front-End World</h2>
+            <a href=""><button>Learn More</button></a>
+        </div>
+    </div>
+</body>
+</html>

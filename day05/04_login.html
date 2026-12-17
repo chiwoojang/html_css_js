@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        @font-face {
+            font-family: NanumGothic;
+            src: url(../font/NanumFontSetup_TTF/NanumGothic.ttf);
+        }
+        body{
+            background-color: #f1eaea;
+        }
+        .log-in{
+            width: 400px;
+            align-content: center;
+            background-color: rgb(6, 75, 6);
+            margin : 200px auto;
+            border-radius: 15px;
+        }
+        input[type="text"], input[type="password"] {
+            display: block;
+            width : 85%;
+            height: 50px;
+            margin : 15px auto;
+            box-sizing: border-box;
+            border-radius: 10px;
+            outline: none;
+            font-family: NanumGothic;
+            font-size: 17px;
+            box-shadow: 2px 2px 3px rgb(1, 56, 1);
+            padding: 15px;
+            border: none;
+        }
+        button{
+            width: 85%;
+            height: 55px;
+            display: block;
+            margin : 15px auto;
+            border-radius: 10px;
+            font-family: NanumGothic;
+            font-size:20px;
+            font-weight: 700;
+            box-shadow: 2px 2px 3px rgb(1, 56, 1);
+            transition: font-size 1s ease;
+        }        
+        button:hover{
+            font-size: 25px;
+        }
+        .tail{
+            height: 70px;
+            position: relative;
+        }
+        .tail>a{
+            display: block;
+            text-decoration: none;
+            font-family: NanumGothic;
+            font-size: 15px;
+            color:white;
+            /* margin-top:50px; */
+            position:absolute;
+            bottom:20px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+
+    </style>
+</head>
+<body>
+    <div class="log-in">
+        <form action="">
+            <input type="text" name="id" placeholder="아이디">
+            <input type="password" name="pwd" placeholder="비밀번호">
+            <button type="submit">로그인</button>
+            <div class="tail">
+                <a href="">비밀번호를 잊어버리셨나요?</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>주식 5호가창 (CSS Grid)</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+      background-color: #f4f6f8;
+      color: #191f28;
+      display: flex;
+      justify-content: center;
+      padding: 32px 16px;
+    }
+
+    .orderbook {
+      width: 100%;
+      max-width: 480px;
+      background: #ffffff;
+      border: 1px solid #e5e8eb;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+    }
+
+    .orderbook-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 14px 16px;
+      border-bottom: 1px solid #e5e8eb;
+    }
+
+    .orderbook-header .stock-name {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .orderbook-header .stock-code {
+      font-size: 12px;
+      color: #6b7684;
+      margin-left: 6px;
+    }
+
+    .orderbook-header .current-price {
+      font-size: 14px;
+      font-weight: 700;
+      color: #d92d20; /* 전일 대비 상승 기준 */
+    }
+
+    /* 3열 그리드: 매도호가잔량 | 가격 | 매수호가잔량 */
+    .orderbook-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(110px, 1.15fr) minmax(0, 1fr);
+    }
+
+    .col-title {
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #6b7684;
+      background-color: #f9fafb;
+      border-bottom: 1px solid #e5e8eb;
+      text-align: center;
+    }
+
+    .row {
+      display: contents; /* 자식 셀들이 부모 3열 그리드 트랙에 직접 배치되도록 함 */
+    }
+
+    .cell {
+      position: relative;
+      height: 38px;
+      padding: 0 10px;
+      display: flex;
+      align-items: center;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums; /* 숫자 자릿수 폭 일정하게 유지 */
+      border-bottom: 1px solid #f2f4f6;
+      overflow: hidden;
+    }
+
+    .cell span {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* 매도호가잔량 (왼쪽 열) */
+    .ask-vol {
+      justify-content: flex-end;
+      color: #155eef;
+    }
+
+    .ask-vol .bar {
+      position: absolute;
+      top: 4px;
+      right: 0;
+      bottom: 4px;
+      width: var(--ratio, 0%);
+      background-color: rgba(21, 94, 239, 0.12);
+      border-radius: 2px 0 0 2px;
+    }
+
+    /* 가격 (가운데 열) */
+    .price {
+      justify-content: center;
+      font-weight: 700;
+      border-left: 1px solid #f2f4f6;
+      border-right: 1px solid #f2f4f6;
+    }
+
+    .price.ask {
+      background-color: rgba(21, 94, 239, 0.04);
+      color: #155eef;
+    }
+
+    .price.bid {
+      background-color: rgba(217, 45, 32, 0.04);
+      color: #d92d20;
+    }
+
+    .price.current {
+      box-shadow: inset 0 0 0 1.5px #333d4b;
+    }
+
+    /* 매수호가잔량 (오른쪽 열) */
+    .bid-vol {
+      justify-content: flex-start;
+      color: #d92d20;
+    }
+
+    .bid-vol .bar {
+      position: absolute;
+      top: 4px;
+      left: 0;
+      bottom: 4px;
+      width: var(--ratio, 0%);
+      background-color: rgba(217, 45, 32, 0.12);
+      border-radius: 0 2px 2px 0;
+    }
+
+    /* 하단 총잔량 요약 */
+    .orderbook-summary {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(110px, 1.15fr) minmax(0, 1fr);
+      background-color: #f9fafb;
+      font-size: 13px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .summary-cell {
+      height: 40px;
+      padding: 0 10px;
+      display: flex;
+      align-items: center;
+    }
+
+    .summary-ask {
+      justify-content: flex-end;
+      color: #155eef;
+    }
+
+    .summary-label {
+      justify-content: center;
+      color: #4e5968;
+      border-left: 1px solid #e5e8eb;
+      border-right: 1px solid #e5e8eb;
+    }
+
+    .summary-bid {
+      justify-content: flex-start;
+      color: #d92d20;
+    }
+  </style>
+</head>
+<body>
+  <section class="orderbook" aria-label="주식 5호가창">
+    <header class="orderbook-header">
+      <div>
+        <span class="stock-name">샘플전자</span>
+        <span class="stock-code">000000</span>
+      </div>
+      <div class="current-price">72,400원 (+1.40%)</div>
+    </header>
+
+    <div class="orderbook-grid">
+      <!-- 헤더 행 -->
+      <div class="col-title">매도호가잔량</div>
+      <div class="col-title">가격</div>
+      <div class="col-title">매수호가잔량</div>
+
+      <!-- 매도 5호가 ~ 1호가 (위에서 아래로 가격이 내려감) -->
+      <div class="row">
+        <div class="cell ask-vol" style="--ratio: 78%;"><div class="bar"></div><span>12,450</span></div>
+        <div class="cell price ask"><span>72,900</span></div>
+        <div class="cell bid-vol"><span></span></div>
+      </div>
+      <div class="row">
+        <div class="cell ask-vol" style="--ratio: 52%;"><div class="bar"></div><span>8,310</span></div>
+        <div class="cell price ask"><span>72,800</span></div>
+        <div class="cell bid-vol"><span></span></div>
+      </div>
+      <div class="row">
+        <div class="cell ask-vol" style="--ratio: 35%;"><div class="bar"></div><span>5,620</span></div>
+        <div class="cell price ask"><span>72,700</span></div>
+        <div class="cell bid-vol"><span></span></div>
+      </div>
+      <div class="row">
+        <div class="cell ask-vol" style="--ratio: 64%;"><div class="bar"></div><span>10,180</span></div>
+        <div class="cell price ask"><span>72,600</span></div>
+        <div class="cell bid-vol"><span></span></div>
+      </div>
+      <div class="row">
+        <div class="cell ask-vol" style="--ratio: 44%;"><div class="bar"></div><span>7,040</span></div>
+        <div class="cell price ask"><span>72,500</span></div>
+        <div class="cell bid-vol"><span></span></div>
+      </div>
+
+      <!-- 매수 1호가 ~ 5호가 (위에서 아래로 가격이 내려감) -->
+      <div class="row">
+        <div class="cell ask-vol"><span></span></div>
+        <div class="cell price bid current"><span>72,400</span></div>
+        <div class="cell bid-vol" style="--ratio: 49%;"><div class="bar"></div><span>7,890</span></div>
+      </div>
+      <div class="row">
+        <div class="cell ask-vol"><span></span></div>
+        <div class="cell price bid"><span>72,300</span></div>
+        <div class="cell bid-vol" style="--ratio: 72%;"><div class="bar"></div><span>11,540</span></div>
+      </div>
+      <div class="row">
+        <div class="cell ask-vol"><span></span></div>
+        <div class="cell price bid"><span>72,200</span></div>
+        <div class="cell bid-vol" style="--ratio: 90%;"><div class="bar"></div><span>14,320</span></div>
+      </div>
+      <div class="row">
+        <div class="cell ask-vol"><span></span></div>
+        <div class="cell price bid"><span>72,100</span></div>
+        <div class="cell bid-vol" style="--ratio: 58%;"><div class="bar"></div><span>9,260</span></div>
+      </div>
+      <div class="row">
+        <div class="cell ask-vol"><span></span></div>
+        <div class="cell price bid"><span>72,000</span></div>
+        <div class="cell bid-vol" style="--ratio: 84%;"><div class="bar"></div><span>13,410</span></div>
+      </div>
+    </div>
+
+    <footer class="orderbook-summary">
+      <div class="summary-cell summary-ask">43,600</div>
+      <div class="summary-cell summary-label">총잔량</div>
+      <div class="summary-cell summary-bid">56,420</div>
+    </footer>
+  </section>
+</body>
+</html>
