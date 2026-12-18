@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        @import url(./reset.css);
+        .container{
+            width: 100%;
+        }
+        .header{
+            width: 100%;
+            height: 50px;
+            align-content: center;
+            background-color: rgb(94, 90, 83);
+        }
+        .header>h1{
+            font-size: 20px;
+            font-weight: 600;
+            color: black;
+            margin-left: 20px;
+        }
+        .main-img{
+            width: 100%;
+            height: 500px;
+            background-image: linear-gradient(rgba(0,0,0,0.03),rgba(0,0,0,0.6)), url(../image/main_img.jpg);
+            background-position: center;
+            background-size: cover;
+        }
+        .discription{
+            width: 100%;
+            height: 400px;
+            background-color: rgb(167, 214, 196);
+            padding: 30px;
+            box-sizing: border-box;
+        }
+        .discription>h1{
+            font-size: 25px;
+            font-weight: 600;
+            color: rgb(117, 107, 93);
+            margin: 20px 0 30px;
+        }
+        .discription>h2{
+            font-size: 25px;
+            color: black;
+            margin: 20px 0 30px;
+            font-weight: 700;
+        }
+        .discription>h3{
+            font-size: 1em;
+            color: black;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            text-wrap-mode: wrap;
+        }
+        .sub-imgs{
+            width: 100%;
+        }
+        .sub-img1{
+            width: 100%;
+            height: 400px;
+            background-image: url(../image/sub_img1.jpg);
+            background-position: center;
+            background-size: cover;
+        }
+        .sub-img2{
+            width: 100%;
+            height: 400px;
+            background-image: url(../image/sub_img2.jpg);
+            background-position: center;
+            background-size: cover;
+            position: relative;
+        }
+        .sub-img2>a{
+            width: 150px;
+            height: 50px;
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%,-50%);
+            border: 2px solid white;
+            color: white;            
+            text-align: center;
+            align-content: center;
+            transition: 1s;
+            
+        }
+        .sub-img2>a:hover{
+            background-color: white;
+            color: brown;
+            font-weight: 900;
+
+        }
+        .sub-img3{
+            width: 100%;
+            height: 400px;
+            background-image: url(../image/sub_img3.jpg);
+            background-position: center;
+            background-size: cover;
+        }
+        @media screen and (min-width:768px) {
+            .sub-img1{
+                width: 50%;
+                height: 400px;
+                float: left;
+            }
+            .sub-img2, .sub-img3{
+                width: 50%;
+                height: 200px;
+                float:left
+            }
+            
+        }
+        @media  screen and (min-width:1100px) {
+            .main-img{
+                width: 50%;
+                height: 90vh;
+                float: left;
+            }            
+            .discription{
+                width: 50%;
+                height: 45vh;
+                float: right;                
+            }
+            .sub-imgs{
+                width: 50%;
+                height: 45vh;
+                float: right;
+            }
+            .sub-img1{
+                width: 50%;
+                height: 45vh;
+                float: left;
+            }
+            .sub-img2, .sub-img3{
+                width: 50%;
+                height: 22.5vh;
+                float:left
+            }
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>IN<sup>'</sup>O</h1>
+        </div>
+        <div class="main-img"></div>
+        <div class="discription">
+            <h1>Portfolio</h1>
+            <h2>Make Hardware Soft</h2>
+            <h3>
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur semper ex quis pharetra tristique. Nam gravida, dui sed aliquet tincidunt, lectus mi scelerisque arcu, in consequat sem dui in ex. Aliquam erat volutpat. Curabitur pulvinar velit enim, ac bibendum tortor interdum vitae. Mauris tristique tortor vehicula, hendrerit ante nec, semper nunc. Curabitur fermentum dictum elit, id eleifend nibh porta in. Proin in velit sed nisl tincidunt cursus sit amet eget dolor. Duis mattis dapibus fringilla. Ut eu efficitur erat. Nunc quis est mattis, mollis massa vel, interdum eros.                
+            </h3>
+        </div>
+        <div class="sub-imgs">
+            <div class="sub-img1"></div>
+            <div class="sub-img2">
+                <a href="">VIEW MORE</a>
+            </div>
+            <div class="sub-img3"></div>
+        </div>
+    </div>
+
+</body>
+</html>
