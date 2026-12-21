@@ -1,0 +1,397 @@
+@font-face {
+    font-family: Pretendard-Regular;
+    src: url(../font/Pretendard/Pretendard-Regular.ttf);
+}
+/* @import url(./reset.css); */
+.wrap{
+    font-family: Pretendard-Regular;
+    min-width: 1400px;
+}
+.inner{
+    width: 1360px;
+    margin: auto;
+    box-sizing: border-box;
+}
+.con-box{
+    padding: 120px 0;
+}
+header>.top{
+    border-bottom: 1px solid gray;
+}
+.top .inner{
+    height: 39px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;   
+    font-size : 13px; 
+    color: gray;
+}
+.top .inner a{
+    text-decoration: none;
+    letter-spacing: -1px;
+    color: gray;
+}
+.top .inner a:hover{
+    text-decoration: underline;
+    font-weight: 600;
+}
+.top .inner>.link1>ul>li:nth-child(6):after{
+    content: "|";
+    margin-left: 10px;
+}
+.top .inner>.link2>ul>li:nth-child(1):after{
+    content: "|";
+    margin-left: 10px;
+}
+.top .inner li{
+    margin: 0 5px;
+}
+.top .inner>.link1{
+
+}
+.top .inner>.link2{
+
+}
+.top .inner>.link2 img{
+    width: 13px;
+    height: 13px;
+    margin-left: -5px;
+}
+.wrap ul{
+    list-style: none;
+    display: flex;    
+}
+
+
+header>.menu{
+    border-bottom: 1px solid gray;
+    padding: 8px 0;
+    align-items: center;
+}
+header>.menu .inner{
+    display: flex;
+    height: 89px;
+    justify-content: space-between;
+    align-items: center;
+
+}
+header>.menu .inner>.left{
+    width: 1100px;
+    display: flex;
+    margin-left: 50px;    
+}
+header>.menu .inner>.left>.ci-image{    
+    margin-right: 70px;    
+}
+header>.menu .sub-menu{
+    display: flex;
+    width: 90%;
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    font-color:gray;
+    font-weight: 600;
+    font-size: 18px;
+
+    
+}
+header>.menu .sub-menu ul{
+    /* width: 1000px; */
+    display: flex;
+    /* justify-content: start;         */
+    /* justify-content: space-evenly; */
+}
+header>.menu .sub-menu li{ 
+    /* width: 100px;    */
+    margin-right: 50px;        
+}
+header>.menu .sub-menu li>a{
+    margin-right: 20px;
+    text-decoration: none;
+    color: gray;
+}
+header>.menu .sub-menu li>a.g{
+    color: rgb(0, 74, 0);
+}
+header>.menu .sub-menu li>a:hover{
+    font-weight: 700;
+    color: black;
+}    
+header>.menu .right{
+    width: 90px;
+    height: 35px;
+    border: 1px solid rgb(0, 74, 0);
+    border-radius: 50px;
+    align-content: center;
+    text-align: center;
+}    
+header>.menu .right>a{
+    text-decoration: none;
+    color: rgb(0, 74, 0);
+    font-weight: 600;
+
+}    
+main>.slide{
+    width: 100%;
+    height: 600px;
+    /* border: 1px solid black; */
+    background-image: url(../image/민속박물관/메인1_max.jpeg);
+    background-position: center;
+    background-size: cover;
+    position: relative;
+}
+.arrow{
+    width: 80px;
+    height: 80px;
+    /* border: 1px solid blue; */
+    background-color: rgba(182, 179, 179, 0.212);
+    text-align: center;
+    align-content: center;
+}
+.arrow>svg>path{
+    stroke: white;
+}
+main>.slide .left-arrow{
+    position: absolute;
+    left: 80px;
+    top: 150px;
+
+}
+main>.slide a{
+    text-decoration: none;
+}
+main>.slide .right-arrow{
+    position: absolute;
+    right: 80px;
+    top: 150px;
+
+}
+main>.slide>.inner{
+        position: relative;
+        height: 100%;
+}
+main .subject{
+    width: 500px;
+    color: white;
+    position: absolute;
+    top : 0;
+    margin-top: 30px;
+    padding: 0;
+    /* float: left; */
+    border: 1px solid black;
+}
+main .subject>p:first-child{
+    width: 270px;
+    font-size: 60px;
+    font-weight: 600;
+}  
+main .subject>p:last-child{  
+    width: 400px;
+    font-size: 25px;
+    margin-top: -30px;
+}
+
+main>.slide>.inner>.time-table{
+    width: 100%;
+    /* width: 100%; */
+    height: 80px;
+    position: absolute;
+    left: 0px;
+    bottom: 50px;
+    background-color: white;
+    /* border: 1px solid black; */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    /* float: left; */
+}
+main .time-table>.left-table{
+    color:rgb(31, 30, 30);
+    display: flex;
+    width: 80%;
+    justify-content: center;
+    font-size: 20px;
+    /* position: relative; */
+}
+main .time-table>.left-table li{
+    margin: 70px;    
+} 
+main .time-table>.left-table li:first-child{
+    display: flex; 
+    justify-content: center;   
+} 
+
+.icon2{
+    position: relative;
+    width: 30px;
+} 
+main .time-table .left-table svg{
+    width: 26px;
+    height: 26px;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);  
+    /* border: 1px solid black;     */
+}
+main .time-table>.right-table{  
+    width: 20%;
+    height: 100%;
+    /* text-align: center; */
+    /* align-content: center; */
+    background-color: rgb(0, 74, 0);
+    display: flex;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+
+
+}    
+main .time-table>.right-table>a{  
+    text-decoration: none;
+    color: white;
+    font-size: 17px;
+    font-weight: 700;
+}    
+.b{
+    font-weight: 700;
+}
+
+.icon{
+    position: relative;
+    width: 60px;
+}
+main .time-table li>svg:first-of-type{
+    width: 24px;
+    height: 24px;
+}
+main .time-table .right-table svg{
+    width: 26px;
+    height: 26px;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);      
+}
+main .time-table .right-table svg>path{
+    stroke: white;
+     
+}
+main .time-table .left-table span{
+    margin : 0 6px;
+}
+
+/* 특별전시 336*648  상설전시 934*648 */
+.con1>.inner{
+    height: 648px;
+    /* border: 1px solid black; */
+    display: flex;
+    justify-content: space-between;
+    /* flex-wrap :wrap; */
+
+}
+.display-s{
+    width: 336px;
+    height: 100%;
+    /* border: 1px solid black; */
+    /* display: flex;
+    align-content: space-between;
+    justify-content: center;     */
+}
+.display-a{
+    width: 934px;
+    height: 100%;
+    /* border: 1px solid black; */
+    /* display: flex;
+    align-content: space-between;
+    justify-content: center; */
+
+}
+.con1 .title-frame{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid black;
+}
+.con1 .title-frame>h1{
+    font-size: 30px;
+    margin-left: 5px;
+}
+.con1 .title-frame>svg{
+    width: 40px;
+    height: 40px;
+}
+.display-s img{
+    width: 330px; /*334px*/
+    height: 460px; /*476px*/
+    margin: 50px auto 0;  
+}
+.con1 .display-a-item{
+    width: 100%;
+    height: 234px;
+    /* border: 1px solid black; */
+    margin-top: 35px;
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid black;
+}
+.con1 .display-a-item .item-image{
+    width: 320px;
+    height: 200px;
+}
+.con1 .display-a-item .item-info{
+    width: 582px;      
+
+}
+.con1 .display-a-item .item-info p{
+    margin-top: 10px;
+    color: gray;
+}
+.con1 .display-a-item .item-info p>a{
+    text-decoration: none;
+    color: gray;
+    /* display: inline-block; */
+    align-items: center;
+}
+.con1 .display-a-item .item-info p>svg{
+    margin:0 2px;   
+}
+.con1 .display-a-item .item-info p:first-child{
+    font-size: 1.5rem;
+    font-weight: 700;   
+    color: black; 
+}
+.con1 .display-a-item .item-info p:nth-child(2){
+    font-size: 1.2rem;
+    font-weight: 600;    
+    
+}
+.con1 .display-a-item .item-info p:last-child{
+    font-size: 0.8rem;
+    /* font-weight: 700;    */
+    /* color: black;  */
+    align-content: center;
+}
+#a-i1{
+    background-image: url(../image/민속박물관/상설전시1_선사시대.jpg);
+    background-position: center;
+    background-size: cover;
+}
+#a-i2{
+    background-image: url(../image/민속박물관/상설전시2_삼국지대.jpg);
+    background-position: center;
+    background-size: cover;
+}
+.con2 .inner{
+    text-align: center;
+}
+
+.con2 .inner .top{
+    text-align: center;
+}
+.con2 .top ul{
+    display: flex;
+}
+.con2 .middel{
+    display: flex;
+    justify-content: space-around;
+}
+
