@@ -113,6 +113,9 @@ header>.menu .sub-menu li>a{
 header>.menu .sub-menu li>a.g{
     color: rgb(0, 74, 0);
 }
+.g{
+    color: rgb(0, 74, 0);
+}
 header>.menu .sub-menu li>a:hover{
     font-weight: 700;
     color: black;
@@ -281,7 +284,7 @@ main .time-table .left-table span{
 
 /* 특별전시 336*648  상설전시 934*648 */
 .con1>.inner{
-    height: 648px;
+    height: 628px;
     /* border: 1px solid black; */
     display: flex;
     justify-content: space-between;
@@ -380,18 +383,488 @@ main .time-table .left-table span{
     background-position: center;
     background-size: cover;
 }
+.con2{
+
+    background-image: url(../image/민속박물관/main_deco_bg_01-D3jcpFS4.jpeg);
+}
+.con2 a{
+    text-decoration: none;
+}
 .con2 .inner{
     text-align: center;
+    height: 816px;
+    /* align-content: top; */
+    padding-top: 20px;
 }
 
 .con2 .inner .top{
     text-align: center;
 }
-.con2 .top ul{
+.con2 .inner .top strong{
+    font-size: 3rem;
+    margin: 0 auto 50px;
+    display: block;
+}
+.con2 .inner .top span{
+    font-size: 1.2rem;
+    margin: 0 5px 50px;
+    display: inline-block;
+    letter-spacing: 1px;
+}
+.con2 .inner .top span:nth-of-type(1){
+    font-weight: 900;
+}
+.con2 .inner .top ul{
     display: flex;
 }
-.con2 .middel{
+.con2 .middle{
     display: flex;
-    justify-content: space-around;
+    justify-content: space-evenly;
+}
+.con2 .middle .item{
+    text-align: left;
+}
+/* 이미지 315*396 */
+.con2 .middle img{
+    width: 315px;
+    height: 396px;
+}
+.con2 .middle span{
+    margin: 10px 0 10px;
+    text-align: center;
+    align-content: center;
+}
+.con2 .middle .item>span{
+
+    width: 40px;
+    height: 25px;
+    display: block;
+}
+.con2 .middle .item>span:nth-of-type(1).baby{
+    background-color: rgb(19, 207, 144);
+    color: white;
+    font-size: 0.8rem;
+    
+}
+.con2 .middle .item>span:nth-of-type(1).elem{
+    background-color: rgb(87, 133, 219);
+    color: white;
+    font-size: 0.8rem;
+}
+.con2 .middle .item>span:nth-of-type(2){
+    color: rgb(105, 105, 105);
+}
+.con2 .middle strong{
+    display: block;
+    font-size: 19px;
+    font-weight: 700;
+}
+.con2 .bottom{
+    width: 160px;
+    height: 40px;
+    margin: 70px auto 100px;
+    border: 1px solid gray;
+    text-align: center;
+    align-content: center;
+    font-weight: 700;
+}
+.con3{
+
+    background-image: url(../image/민속박물관/main_escape_bg_pc-D0RSiOJB.jpeg);
+}
+.con3 a{
+    text-decoration: none;
+    color: black;
+}
+.con3 .inner{
+    text-align: center;
+    /* height: 1013px; */
+    /* align-content: top; */
+    padding-top: 20px;
+    box-sizing: border-box;
 }
 
+.con3 .inner .top{
+    text-align: center;
+}
+.con3 .inner .top strong{
+    font-size: 3rem;
+    margin: 0 auto 50px;
+    display: block;
+}
+.con3 .inner .top span{
+    font-size: 1.2rem;
+    margin: 0 5px 50px;
+    display: inline-block;
+    letter-spacing: 1px;
+    columns: rgb(100, 100, 100);
+}
+.con3 .middle{
+    display: flex;
+    justify-content: space-between;
+    height: 456px;
+    align-items: center;
+}
+.con3 .middle .info{
+    display: flex;
+    justify-content: start;
+    height: 456px;
+    background-color: white;
+}
+.con3 .brochure{
+    width: 428px;
+    height: 456px;
+    margin-right: 80px; 
+    background-image: url(../image/민속박물관/방탈출\ 뒷배경.jpg);
+    align-content: center;
+}
+.con3 .middle .brochure img{
+    width: 240px;
+    height: 336px;
+}
+
+.con3 .excape-info{
+    width: 583px;
+    height: 456px;
+    background-color: white;
+    text-align:start;
+    padding-right: 200px;
+    box-sizing: border-box;
+
+}
+.con3 .excape-info .title{
+    font-size: 2.0rem;
+    text-align: center;
+    margin: 70px 0 10px 0;
+    letter-spacing: -2px;  
+    font-weight: 700;
+    text-align: left;
+}
+.con3 .excape-info .sub-title{
+    font-size: 1rem;
+    text-align: center;
+    margin: 30px 0 40px 0;
+    /* letter-spacing: -2px;   */
+    font-weight: 500;
+    color: gray;
+    text-align: left;
+}
+.con3 .excape-info .sub-info{
+    display: flex;
+    justify-content: space-between;
+    margin: 20px 0 30px 0;
+}
+
+.con3 .excape-info .sub-info .difficult{
+    width: 198px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.con3 .excape-info .sub-info .difficult .stars #s1>svg>path, #s2>svg>path {
+    fill: rgb(238, 195, 5);
+}
+.con3 .excape-info .sub-info .bg-round{
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: rgb(235, 233, 233);
+    align-content: center;
+    text-align: center;
+}
+.con3 .excape-info .sub-info b{
+    font-size: 1.2rem;
+}
+
+.con3 .excape-info .sub-info .theme-time{
+    width: 160px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.con3 .excape-info .detail{
+    width: 175px;
+    height: 45px;
+    background-color: rgb(24, 104, 24);
+    text-align: center;
+    align-content: center;
+    color: white;
+    font-weight: 600;
+    margin: 60px 0 50px 0;
+}
+
+.con3 .bottom{
+    width: 160px;
+    height: 40px;
+    margin: 70px auto 100px;
+    border: 1px solid gray;
+    text-align: center;
+    align-content: center;
+    font-weight: 700;
+}
+
+.con3 .arrow{
+    background-color: gray;
+}
+.con4{
+    padding-top: 0;
+    align-content: start;
+}
+.con4 .inner{
+    /* height: 520px; */
+    display: flex;
+    justify-content: center;
+}
+/* .con4 a{
+    width: 50%;
+} */
+.con4 .banner{
+    width: 650px;
+    height: 280px;
+    align-content: end;
+    box-sizing: border-box;
+    padding: 0 0 10px 20px;
+    margin: 0 5px 0 5px;
+}
+.con4 a{
+    text-decoration: none;
+    color: white;
+}
+.con4 a p:nth-of-type(1){
+    font-size: 2rem;
+    font-weight: 900;
+    margin-bottom: 10px;    
+}
+.con4 a p:nth-of-type(2){
+    font-size: 1.2rem;
+    /* margin-top: -10px; */
+}
+.con4 .banner.b-left{
+    background-image: url(../image/민속박물관/전통혼례장.jpeg);
+    background-position: center;
+    background-size: cover;
+}
+.con4 .banner.b-right{
+    background-image: url(../image/민속박물관/민속기념품점.jpeg);
+    background-position: center;
+    background-size: cover;
+}
+/* con5 */
+.con5{
+    background: linear-gradient(90deg, #045a17 50%, #00470c 50%);
+    height: 100px;
+    padding: 0;
+}
+.con5 .inner{
+    display: flex;
+    justify-content: center;
+}
+.con5 .ask{
+    width: 675px;
+    height: 100px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    /* margin-left: 10px; */
+
+}
+/* .con5 .ask-left{
+    background-color: rgb(29, 117, 55);
+}
+.con5 .ask-right{
+    background-color: rgb(3, 99, 75);
+} */
+.con5 .dir{
+    width: 35px;
+    height: 35px;
+    align-content: center;
+    text-align: center;
+    margin-right: 20px;
+}
+.con5 .dir svg{
+    width: 35px;
+    height: 35px;
+}
+.con5 .dir svg>path{
+    stroke: white;
+    fill: white;
+}
+a {
+    text-decoration: none;
+}
+.con5 .title{
+    font-size: 1.5rem;
+    color: white;
+    font-weight: 700;
+    display: flex;
+    justify-content: start;
+    align-items: center;
+}
+.con5 .title .icon{
+    align-content: center;      
+    text-align: center;
+    position: relative;
+}
+.con5 .title .icon svg{
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%,-50%);
+}
+.con5 .title .icon svg:nth-of-type(1)>rect{
+    fill: white;
+    /* fill: white; */
+}
+.con5 .title .icon svg:nth-of-type(1)>circle{
+    stroke: white;
+    /* fill: white; */
+}
+.con5 .title .icon svg>path{
+    stroke: white;
+    /* fill: white; */
+}
+.con5 .ask .icon{
+    width: 48px;
+    height: 48px;
+    background-color: rgb(2, 88, 2);
+    border-radius: 50%;
+    margin: 0 20px 0 10px;
+    text-align: center;
+    align-content: center;
+}
+/* footer */
+footer{
+    /* margin: 30px 0; */
+    /* box-sizing: border-box; */
+    padding: 30px 0 30px;
+    margin-top: 30px;
+}
+footer a{
+    color: black;
+}
+.f-top{
+    height: 84px;
+    display: flex;
+    justify-content: space-between;
+}
+.f-top .ft-left{
+    width: 140px;
+    height: 84px;
+    align-content: start;
+
+}
+
+.f-top .ft-right{
+    width: 636px;
+    height: 84px;
+    text-align: left;
+    align-content: start;
+}
+.f-top .ft-right .ft-link ul{
+    display: flex;
+    justify-content: end;
+}
+.f-top .ft-right .ft-link ul>li{
+    margin: 0 10px;
+}
+.f-top .ft-right .ft-link ul>li:nth-of-type(4)>a{
+    color: rgb(3, 3, 121);
+    font-weight: 700;
+}
+.f-top .ft-right .ft-sns{
+    display: flex;
+    justify-content: end;
+    /* border: 1px solid black; */
+    align-items: center;
+}
+.f-top .ft-right .ft-sns .family-site{
+    width: 168px;
+    height: 38px;
+    background-color: rgb(231, 229, 229);
+    box-sizing: border-box;
+    padding-left: 20px;
+    align-content: center;
+    border-radius: 19px;
+    margin-right: 30px;
+}
+.f-top .ft-right .ft-sns .family-site>span:first-of-type{
+    font-size: 0.8rem;
+    color: gray;
+}
+.f-top .ft-right .ft-sns .family-site>span:last-of-type{
+    margin-left: 40px;
+    align-content: center;
+}
+.f-top .ft-right .ft-sns .family-site span>svg>path{
+    stroke: gray;
+    /* border: 1px solid gray; */
+}
+.f-top .ft-right .ft-sns .sns a{
+    margin: 0 5px;
+}
+.f-bottom{
+    margin-top: 30px;
+    height: 114px;
+    display: flex;
+    justify-content: space-between;
+}
+.f-bottom .fb-left>p>span:first-child{
+    font-size: 1rem;
+    font-weight: 600;
+}
+.f-bottom .fb-left img{
+    width: 16px;
+    height: 16px;
+    /* border: 1px solid black; */
+}
+.f-bottom .fb-left>p:nth-of-type(2), p:nth-of-type(3){
+    color: gray;
+    line-height: -1px;
+    font-size: 0.8rem;
+    margin: 0 0;
+}
+.f-bottom .fb-left>p:last-of-type{
+    color: gray;
+    font-size: 0.9rem;
+}
+.f-bottom .fb-right{
+    display: flex;
+    justify-content: start;
+    align-items: center;
+}
+.f-bottom img:first-of-type{
+    width: 40px;
+    height: 40px;
+    margin-right: 10px;
+}
+.f-bottom .fb-right p{
+    font-size: 0.7rem;
+    margin:0 0;
+    padding: 0;
+}
+.f-bottom .fb-right .uhyo{
+    margin: 0 15px 0;
+}
+.f-bottom img:last-of-type{
+    width: 44px;
+    height: 31px;
+    margin-right: 10px;
+}
+.fixed-top{
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    box-shadow: 0 0 10px gray;
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    text-align: center;
+    align-content: center;
+}
+.fixed-top svg{
+    width: 30px;
+    height: 30px;
+}
+.fixed-top svg>path{
+    stroke: rgb(3, 90, 3);
+}
