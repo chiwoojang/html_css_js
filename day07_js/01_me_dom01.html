@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .card { padding: 16px; border: 1px solid #cbd5e1; border-radius: 8px; }
+        .card.is-active { border-color: #2563eb; background: #eff6ff; }
+        .status { color: #475569; }
+        .card.is-active .status { color: #1d4ed8; font-weight: 600; }
+    </style>    
+</head>
+<body>
+    <div class="card" id="profileCard" data-role="member">
+    <p class="status">대기 중</p>
+    <input id="nameInput" type="text" placeholder="이름 입력" />
+    <button id="toggleBtn" type="button">활성화</button>
+    </div>  
+    
+    <script>
+        const card = document.querySelector("#profileCard");
+        const statusEl = card.querySelector(".status");
+        const input = card.querySelector("#nameInput");
+        const button = card.querySelector("#toggleBtn");
+
+        button.addEventListener("click", () => {
+            const active = card.classList.toggle("is-active");
+            button.setAttribute("aria-pressed", String(active));
+            button.textContent = active ? "비활성화" : "활성화";
+
+            const name = input.value.trim() || "방문자";
+            statusEl.textContent = active ? `${name}님 활성 상태` : "대기 중";
+        });
+    </script>    
+    
+</body>
+</html>

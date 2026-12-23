@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- 
+        버튼을 2개 생성해서 버튼을 클릭할 때 마다 h1태그에 글자를 출력
+        1번버튼 클릭 => 파란글자 / 2번버튼 클릭 => 빨간글자
+    -->
+    <button id="btn1">1번버튼</button>
+    <button id="btn2">2번버튼</button>
+    <h1 id="printResult"></h1>
+    <script>
+        const printResult = document.getElementById("printResult");
+        // console.log(printResult);
+        const btn1 = document.getElementById("btn1");
+        const btn2 = document.getElementById("btn2");
+        // console.log(btn1);
+        // console.log(btn2);
+        
+        btn1.addEventListener("click",function(){
+            printResult.innerHTML=`<span style="color:blue"> 1번버튼 클릭</span>`;
+        })
+        btn2.addEventListener("click",function(){
+            printResult.innerHTML=`<span style="color:red"> 2번버튼 클릭</span>`;
+        })
+
+
+    </script>
+</body>
+</html>
