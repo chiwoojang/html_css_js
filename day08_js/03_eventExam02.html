@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <fieldset>
+        <legend>할인가격 구하기</legend>
+        가격 : <input type="text" name="price" id="price" placeholder="제품가격"> 원<br>
+        할인율 : <input type="text" name="discountRate" id="discountRate" placeholder="0~100" > %<br>
+        <button id="btn" onclick="clickEvent()">할인가격 계산</button>        
+    </fieldset>
+    <!-- 가격과 할인율에 따른 지불금액 구하기 -->
+    <!-- 가격 / 할인율 / 할인금액 / 지불금액 -->
+    <h1 id="printResult"></h1>
+
+    <script>
+        const price = document.getElementById("price");
+        const rate = document.getElementById("discountRate");
+        const btn2 = document.getElementsByTagName('button'); //HTMLCollection 유사배열
+
+        console.log(btn2[0]);
+        // btn2[0].addEventListener('click',function(){
+
+        // })
+
+        function clickEvent(){
+            let priceValue = Number(price.value);
+            let rateValue = Number(rate.value)*0.01;
+            let dMoney = parseInt(priceValue*rateValue);            
+            let discountedPrice = priceValue - dMoney;
+
+            const printResult = document.getElementById("printResult");
+
+            let str = `가격 : ${priceValue} 원 / `;
+            str += `할인율 : ${rateValue} % / `;
+            str += `할인금액 : ${dMoney} 원 / `;
+            str += `지불금액 : ${discountedPrice} 원`;
+            
+            printResult.textContent=str;
+
+            price.value='';
+            rate.value='';
+
+            price.focus();
+        }
+    </script>
+</body>
+</html>

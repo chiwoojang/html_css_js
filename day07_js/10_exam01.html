@@ -4,15 +4,44 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <style>
+        @keyframes move{
+            from{ margin-left: 10px;}
+            50%{margin-left: 300px;}
+            to{margin-left: 10px;}
+        }      
+        .blue{
+            color:blue;
+            font-size:40px;
+            font-weight: 700;
+            /* position: relative; */
+            /* display: block; */
+            margin-left: 0px;
+            animation: move 3s infinite;
+        }
+        .red{
+            color:red;
+            font-size: 30px;
+            font-weight: 500;
+        }
+        .b{
+            color: blue;
+            background-color: aqua;
+            font-size: 20px;
+        }
+    </style>
 </head>
 <body>
     <!-- 
         버튼을 2개 생성해서 버튼을 클릭할 때 마다 h1태그에 글자를 출력
         1번버튼 클릭 => 파란글자 / 2번버튼 클릭 => 빨간글자
     -->
-    <button id="btn1">1번버튼</button>
-    <button id="btn2">2번버튼</button>
-    <h1 id="printResult"></h1>
+    <!-- <button id="btn1">1번버튼</button>
+    <button id="btn2">2번버튼</button> -->
+    <button id="btn1" onclick="clickEvent(1)">1번버튼</button>
+    <button id="btn2" onclick="clickEvent(2)">2번버튼</button>
+    <div id="printResult"></div>
+    
     <script>
         const printResult = document.getElementById("printResult");
         // console.log(printResult);
@@ -21,12 +50,29 @@
         // console.log(btn1);
         // console.log(btn2);
         
-        btn1.addEventListener("click",function(){
-            printResult.innerHTML=`<span style="color:blue"> 1번버튼 클릭</span>`;
-        })
-        btn2.addEventListener("click",function(){
-            printResult.innerHTML=`<span style="color:red"> 2번버튼 클릭</span>`;
-        })
+        // btn1.addEventListener("click",function(){
+        //     printResult.innerHTML=`<span style="color:blue"> 1번버튼 클릭</span>`;
+        // })
+        // btn2.addEventListener("click",function(){
+        //     printResult.innerHTML=`<span style="color:red"> 2번버튼 클릭</span>`;
+        // })
+        // btn1.addEventListener("click",function(){
+        //     printResult.innerText=`1번버튼 클릭`;
+        //     printResult.className="blue";
+        // })
+        // btn2.addEventListener("click",function(){
+        //     printResult.innerText=`2번버튼 클릭`;
+        //     printResult.className="red";
+        // })
+
+        // onclick / event
+        function clickEvent(p1){
+            const color = ["blue","red"];
+            //classList.add() / remove()
+            printResult.innerHTML=`<span class="${color[p1-1]}">${p1}버튼을 클릭했습니다.</span>`;
+
+        }
+        
 
 
     </script>
