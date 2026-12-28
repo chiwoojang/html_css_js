@@ -75,73 +75,154 @@
                 <li>영어 : <input type="text" name="eng" id="eng" placeholder="영어점수"> </li>
                 <li>수학 : <input type="text" name="math" id="math" placeholder="수학점수"></li>
             </ul>
-            <button type="button" onclick="clickEvent()">점수 산출</button>
+            <button id="btn" type="button" onclick="clickEvent()">점수 산출</button>
     </fieldset>
-    <ul id="result">
+    <!-- <ul id="result">
+
+    </ul> -->
+    <ul id="ul">
 
     </ul>
     <script>
-        const name = document.getElementById("name");
-        const kor = document.getElementById("kor");
-        const eng = document.getElementById("eng");
-        const math = document.getElementById("math");
-        const result = document.getElementById("result");
+        // const name = document.getElementById("name");
+        // const kor = document.getElementById("kor");
+        // const eng = document.getElementById("eng");
+        // const math = document.getElementById("math");
+        // const result = document.getElementById("result");
 
-        function clickEvent(){
+        // function isValid(str){
+        //     const regex = /^(100|[1-9]?\d)$/;
+        //     let match = str.match(regex);
+        //     return match;
+        // }
+        
 
-            // 국어점수 유효성 판정
-            const regex = /^(100|[1-9]?\d)$/;
-            let match = kor.value.match(regex);
-            console.log(match);
+        // function clickEvent(){
+
+        //     // 국어점수 유효성 판정
+        //     // const regex = /^(100|[1-9]?\d)$/;
+        //     // let match = kor.value.match(regex);
+        //     // console.log(match);
             
             
-            if(!match){
-                alert("국어점수를 다시 입력하세요.")
-                kor.value='';
-                kor.focus();
-                return;
+        //     if(!isValid(kor.value)){
+        //         alert("국어점수를 다시 입력하세요.")
+        //         kor.value='';
+        //         kor.focus();
+        //         return;
+        //     }
+
+        //     //영어점수 유효성 판정
+        //     // match = eng.value.match(regex);
+            
+        //     if(!isValid(eng.value)){
+        //         alert("영어점수를 다시 입력하세요.")
+        //         eng.value='';
+        //         eng.focus();
+        //         return;
+        //     }
+
+        //     //수학점수 유효성 판정
+        //     // match = math.value.match(regex);
+            
+        //     if(!isValid(math.value)){
+        //         alert("수학점수를 다시 입력하세요.")
+        //         math.value='';
+        //         math.focus();
+        //         return;
+        //     }
+
+
+
+        //     let sum = Number(kor.value)+Number(eng.value)+Number(math.value);
+        //     let avg = (sum/3).toFixed(2);
+
+        //     result.innerHTML=`
+        //         <li>이름 : ${name.value}</li>
+        //         <li>국어 : ${kor.value}</li>
+        //         <li>영어 : ${eng.value}</li>
+        //         <li>수학 : ${math.value}</li>
+        //         <li>합계 : ${sum} / 평균 : ${avg} / ${avg>=80?"합격":"불합격"} </li>
+        //     `;
+
+        //     name.value='';
+        //     kor.value='';
+        //     eng.value='';
+        //     math.value='';
+
+        //     name.focus();
+        // }
+
+        // 강사버전
+
+       document.getElementById('btn').addEventListener('click', clickEvent);
+
+        function clickEvent() {
+            const name = document.getElementById('name');
+            const kor = document.getElementById('kor');
+            const eng = document.getElementById('eng');
+            const math = document.getElementById('math');
+            if(check(kor.value, 'kor') && check(eng.value, 'eng') && check(math.value, 'math')){
+                let kor1 = Number(kor.value);
+                let eng1 = Number(eng.value);
+                let math1 = Number(math.value);
+
+                let sum = kor1 + eng1 + math1;
+                let avg = (sum / 3).toFixed(2);
+                let pass = avg >= 80 ? "합격" : "불합격";
+
+                document.getElementById('ul').innerHTML = 
+                `<li>합계 : ${sum}</li>
+                 <li>평균 : ${avg}</li>
+                 <li>${pass}</li>
+                `;
+                name.value = '';
+                kor.value = '';
+                eng.value = '';
+                math.value = '';
+                name.focus();
+            }else{
+                // 다음 학생 입력시(조건에 맞지 않는다면) 이전 학생 지우기
+                document.getElementById('ul').innerHTML = '';
             }
-
-            //영어점수 유효성 판정
-            match = eng.value.match(regex);
-            
-            if(!match){
-                alert("영어점수를 다시 입력하세요.")
-                eng.value='';
-                eng.focus();
-                return;
-            }
-
-            //영어점수 유효성 판정
-            match = math.value.match(regex);
-            
-            if(!match){
-                alert("수학점수를 다시 입력하세요.")
-                math.value='';
-                math.focus();
-                return;
-            }
-
-
-
-            let sum = Number(kor.value)+Number(eng.value)+Number(math.value);
-            let avg = (sum/3).toFixed(2);
-
-            result.innerHTML=`
-                <li>이름 : ${name.value}</li>
-                <li>국어 : ${kor.value}</li>
-                <li>영어 : ${eng.value}</li>
-                <li>수학 : ${math.value}</li>
-                <li>합계 : ${sum} / 평균 : ${avg} / ${avg>=80?"합격":"불합격"} </li>
-            `;
-
-            name.value='';
-            kor.value='';
-            eng.value='';
-            math.value='';
-
-            name.focus();
         }
+
+        function check(num, id) {
+            // num 점수, id 과목
+            if(isBlank(num)){
+                alert(id +" 점수 숫자가 입력되지 않습니다. 다시 입력해주세요.");
+                document.getElementById(id).focus();
+                return false;
+            }else if(!Number(num)){ // isNaN() : NaN인지 확인 => 맞으면 true
+                alert(id +' 점수는 잘못된 값입니다. 다시 입력해주세요.');
+                document.getElementById(id).value='';
+                document.getElementById(id).focus();
+                return false;
+            }else{
+                // 0~100사이의 값인지 학인
+                num = Number(num);
+                if(num <0 || num >100){
+                    alert(num+' => 0~100사이의 값을 입력해주세요.');
+                    document.getElementById(id).value='';
+                    document.getElementById(id).focus();
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        function isBlank(value) {
+            // 문자로 value가 들어와야 함.
+            // null, undefined, "", "          "
+            return value == null || value.trim() === '' || value == undefined;
+        }
+
+        // 헬퍼함수는 따로 만들어 사용해야 함.
+        function isBlank(p){
+            return p=='' || p.trim() === '';
+        }
+
     </script>
 </body>
 </html>

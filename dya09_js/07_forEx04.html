@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .item{
+            background-color: #e2dede;
+            border: 1px solid black;
+            width: 200px;
+            height: auto;
+            border-radius: 10px;
+            margin: 5px 0 5px 10px;
+            box-sizing: border-box;
+            padding: 5px 10px 5px 20px;     
+            transition: 1s;       
+        }
+        .item p{
+            margin : 5px 0 5px 30px;
+            padding-left : 30px;
+        }
+        .item:hover{
+            background-color: #eb9090;
+        }
+    </style>
+</head>
+<body>
+    <h1>향상된 for문 연습</h1>
+
+    <button id="btn">출력</button>
+    <div id="result"></div>
+    <script>
+        const result = document.getElementById('result');
+
+        const musician = {
+            name : 'IU',
+            age : 20,
+            addr : 'seoul',
+            playlist : ['너랑나','좋은날','밤편지']
+        }
+        
+        document.getElementById('btn').addEventListener('click',printInfo);
+
+        function printInfo(){
+            let str='';
+            for(let key in musician){
+                str += '<div class="item">';
+                if(key=='playlist'){
+                    str += `${key} : `;
+                    for(let p of musician[key]){
+                        str += `<p>${p} <p>`;
+                    }
+                }else{
+                    
+                    str += `${key} : ${musician[key]}`; 
+                    // console.log(str);
+
+                }
+                str += '</div>'
+                
+            }
+            // console.log(str);
+            result.innerHTML = str;
+        }
+
+    </script>
+</body>
+</html>

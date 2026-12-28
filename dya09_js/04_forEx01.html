@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .gugu{
+            width: 300px;
+            height: 300px;
+            background-color: #e7eea4;
+            border-radius: 10px;
+            margin: 10px 0 10px 10px;
+            align-content: center;
+            box-sizing: border-box;
+            padding-left: 20px;
+        }
+    </style>
+</head>
+<body>
+    <fieldset>
+        <legend>구구단</legend>
+        구구단 : <input type="text" id="dan"><br>
+        <button id="btn">구구단 출력</button><br>
+        <button id="reset">초기화</button>
+    </fieldset>
+    <div id="ul"></div>
+
+    <script>
+        const dan = document.getElementById("dan");
+        const ul = document.getElementById("ul");
+        let ulNum = 0;
+
+        function isValid(n){
+            // alert('isvalid');
+            // if(isBlank(val.trim(num.value))){
+            // if(n.trim()==''){
+            if(isBlank(n)||isEmpty(n)){
+                alert('입력된 값이 없습니다.');
+                num.focus();
+                return false;
+            }else if(!Number(n)){
+                alert('숫자를 입력해 주세요.');
+                // num.value='';
+                num.focus();
+                return false;
+            }
+            // alert('true');
+            return true;
+        }
+        // 헬퍼함수는 따로 만들어 사용해야 함.
+        function isBlank(p){
+            return p=='' || p.trim() === '';
+        }
+
+        function isEmpty(p){
+            return p==undefined || p==null;
+        }        
+
+        // document.getElementById("btn").addEventListener('click',()=>{
+        //     danV = dan.value;
+        //     // let str = '';
+        //     if(isValid(danV)){
+        //         ulNum++;
+        //         ul.innerHTML += `<div class="gugu">---- ${danV} 단 ----<ul id='ul${ulNum}'>`;
+        //         const targetUl = document.getElementById('ul'+ulNum);
+        //         for(let i=1;i<=9;i++){
+        //             targetUl.innerHTML += 
+        //             `<li>${danV} * ${i} = ${danV*i} </li>`;
+        //         }
+        //         ul.innerHTML += "</ul></div>"
+        //     }
+        // });
+        document.getElementById("btn").addEventListener('click',()=>{
+            danV = dan.value;
+            let str = '';
+            if(isValid(danV)){
+                str += `<div class="gugu">---- ${danV} 단 ----<ul>`;
+                for(let i=1;i<=9;i++){
+                    str += 
+                    `<li>${danV} * ${i} = ${danV*i} </li>`;
+                }
+                str += "</ul></div>";
+                ul.innerHTML += str;
+            }
+        });
+
+        document.getElementById("reset").addEventListener('click',()=>{
+            // ul.innerHTML="";
+
+            // 모든 input 값이 초기화 window 생략가능
+            window.location.reload();
+        });
+
+
+
+        
+        
+
+    </script>
+</body>
+</html>

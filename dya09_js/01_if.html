@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>조건문</h1>
+    <!-- 
+        if / switch : java와 완전히 동일한 문법 구조를 가짐.
+        if, else, else if 전부 동일
+    -->
+    <fieldset>
+        <legend>홀짝 판별</legend>
+        숫자입력 : <input type="text" id="num"> <br>
+        <button id="btn">판별</button>
+        <!-- <button>지우기</button> -->
+    </fieldset>
+    <h1 id="printResult"> 홀수 vs 짝수 => </h1>
+
+    <script>
+        // 값이 없거나 문자면 => 오류 메시지 띄움
+        // isNaN => 숫자가 아니면 true, 숫자면 false
+        // num.trim() === '' => isBlank() 비어있다면...
+        const num = document.getElementById('num');
+        const result = document.getElementById('printResult');
+        const resultPrefix = document.getElementById('printResult').innerText; // 홀수 VS 짝수 => 
+        document.getElementById('btn').addEventListener('click',clickEvent);
+
+        function isValid(n){
+            // alert('isvalid');
+            // if(isBlank(val.trim(num.value))){
+            // if(n.trim()==''){
+            if(isBlank(n)||isEmpty(n)){
+                alert('입력된 값이 없습니다.');
+                num.focus();
+                return false;
+            }else if(!Number(n)){
+                alert('숫자를 입력해 주세요.');
+                // num.value='';
+                num.focus();
+                return false;
+            }
+            // alert('true');
+            return true;
+        }
+
+        function clickEvent(){
+            // alert('event');
+            let numV = num.value;
+            if(isValid(numV)){
+                let oddEven = Number(numV)%2==0?"짝수":"홀수";
+                result.textContent = resultPrefix + " " + oddEven;
+                num.value='';
+                num.focus();
+            }else{
+                // alert("No");
+            }
+        }
+
+        // 헬퍼함수는 따로 만들어 사용해야 함.
+        function isBlank(p){
+            return p=='' || p.trim() === '';
+        }
+
+        function isEmpty(p){
+            return p==undefined || p==null;
+        }
+        
+    </script>
+</body>
+</html>

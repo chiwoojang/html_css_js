@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #gugu table{
+            border-collapse: collapse;
+            width: 800px;
+            margin-top: 20px;
+        }
+        #gugu table td{
+            border: 1px solid black;
+            /* box-sizing: border-box; */
+            padding: 5px 10px 5px 20px;
+            background-color: #f3eddf;
+        }
+    </style>
+</head>
+<body>
+    <button id="btn">구구단 출력</button>
+    <div id="gugu"></div>
+    <!-- 2~9단까지 출력 -->
+     <!-- 
+        콜백함수 : 함수 안에서 다른 함수를 호출
+        - 전달 인자(매개변수)로 다른 함수에 전달되는 함수
+        - 콜백함수로 전달할 때 () 붙이면 안됨.
+        - 이유는 함수 자체를 참조하여 다른 함수에게 전달하는 역할을 하기 위해서
+        - ()를 붙이면 함수가 즉시 실행되어 버리지만, ()를 붙이지 않고, 전달만 하면
+          함수 객체를 전달하여 콜백함수가 넘겨 받은 함수를 원하는 시점에 실행할 수 있게 됨.
+
+        - ()가 있을 때 : 즉시 실행되어 반환값을 전달
+        - ()가 없을 때 : 함수 그 자체(함수 객체)가 전달
+     -->
+
+    <script>
+        const gugu = document.getElementById('gugu');
+
+        // document.getElementById('btn').addEventListener('click',()=>{
+        //     gugu.innerHTML = '<table><tbody id="tbody">';
+        //     const tbody = document.getElementById("tbody");
+        //     for(let i=1;i<=9;i++){
+        //         tbody.innerHTML += `<tr id="tr${i}">`;
+        //         const tr = document.getElementById(`tr${i}`);
+        //         for(let j=2;j<=9;j++){
+        //             tr.innerHTML += `<td> ${j} * ${i} = ${i*j}</td>`;
+        //         }
+        //         tbody.innerHTML += "</tr>"
+        //     }
+        //     gugu.innerHTML += "<tbody></table>"
+
+        // });
+        document.getElementById('btn').addEventListener('click',()=>{
+            let str = '<table><tbody>'
+            // gugu.innerHTML = '<table><tbody id="tbody">';
+            // const tbody = document.getElementById("tbody");
+            for(let i=1;i<=9;i++){
+                str += `<tr>`;
+                // const tr = document.getElementById(`tr${i}`);
+                for(let j=2;j<=9;j++){
+                    str += `<td> ${j} * ${i} = ${i*j}</td>`;
+                }
+                str += "</tr>"
+            }
+            str += "<tbody></table>";
+            gugu.innerHTML = str;
+
+        });
+
+        // 강사버전
+        function guguFunction(){
+            let incre = 1;
+            let str = "<table>";
+            while(incre <=9){
+                let dan = 2;
+                str += '<tr>';
+                    while(dan<=9){
+                        str+=`<td>${dan} * ${incre} = $(dan*incre) </td>`;
+                        dan++;
+                    }
+                str += '</tr>';
+                incre++;
+            }
+            str += "</table>"
+            gugu.innerHTML = str;
+        }        
+
+
+    </script>
+</body>
+</html>
