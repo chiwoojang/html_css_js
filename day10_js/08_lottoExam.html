@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <fieldset>
+        <legend>set을 활용한 로또 생성기</legend>
+        <button id="makeRandom">랜덤번호 6자리 생성</button>
+        <h1 id="result">랜덤번호</h1>
+
+        <button id="lottoRandom">당첨번호 7자리 생성</button>
+        <h1 id="lottoResult">당첨번호 랜덤</h1>        
+
+        <button id="checkLotto">당첨여부 확인</button>
+        <h1 id="printResult"> 당첨여부 출력 </h1>
+    </fieldset>
+
+    <script>
+        const user = new Set();
+        const lotto = new Set();
+
+
+        document.getElementById('makeRandom').addEventListener('click',fMakeRandom);
+        document.getElementById('lottoRandom').addEventListener('click',fLottoRandom);
+        document.getElementById('checkLotto').addEventListener('click',fCheckLotto);
+
+        function lottoRandom(){
+            return Math.floor(Math.random()*10)+1;
+        }
+        function fMakeRandom(){
+            user.clear();
+
+            while(user.size <6){
+                user.add(lottoRandom());
+            }
+
+            document.getElementById('result').innerText = Array.from(user).sort((a,b)=> a-b);
+            document.getElementById('printResult').innerText = "당첨여부 출력";
+        }
+
+        function fLottoRandom(){
+            lotto.clear();
+            const arrLotto = [];
+            let spareNum = 0;            
+
+            while(lotto.size <7){
+                lotto.add(lottoRandom());
+            }
+
+            lotto.forEach(v => arrLotto.push(v));
+            spareNum = arrLotto.pop();
+            
+            document.getElementById('lottoResult').innerText = arrLotto.sort((a,b)=>a-b) + `  [${spareNum}]`;
+            document.getElementById('printResult').innerText = "당첨여부 출력";
+        }
+
+        
+
+        function fCheckLotto(){
+            
+            
+            const arrLotto = [];
+            const arrMatch = [];
+            let spareNum = 0;            
+            let prize = '';
+            lotto.forEach(v => arrLotto.push(v));
+            spareNum = arrLotto.pop();
+
+            let matchCount = 0;
+            for(let num of arrLotto){
+                // user.forEach(v => {
+                //     if(v==num){
+                //         matchCount +=1;
+                //         arrMatch.push(v);
+                //     }
+                // });
+                if(Array.from(user).find(v => v==num)){
+                        matchCount +=1;
+                        arrMatch.push(num);                    
+                }
+            }
+
+            switch(matchCount){
+            case 3 : prize='5등'; break;
+            case 4 : prize='4등'; break;
+            case 5 :
+                prize = Array.from(user).find(v => v==spareNum)?'2등':'3등';break;
+            case 6 : prize='1등';break;
+            default : prize='꽝';break;
+            }
+
+            // document.getElementById('printResult').innerText = arrMatch + "/" + matchCount + (prize=='꽝'?"꽝입니다!!":"축 "+prize+"~!!");
+            document.getElementById('printResult').innerText = (prize=='꽝'?"꽝입니다!!":"축 "+prize+"~!!") + `  (${arrMatch.sort((a,b)=>a-b)})`;
+
+        }
+
+
+
+
+    </script>
+
+
+</body>
+</html>

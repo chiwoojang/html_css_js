@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <fieldset>
+        <legend>파일명 확인</legend>
+        파일명 : <input type="text" id="fileName">
+        <button id="btn">확인</button>
+    </fieldset>
+    <h3 id="printResult"></h3>
+
+    <script>
+        // input 파일명.확장자 형태로 입력받아 확인버튼을 클릭하면
+        // 이미지 파일인지 아닌지 검사
+        // 이미지 파일이면 '이미지파일입니다. - 초록'
+        // 이미지 파일이 아니면 '이미지파일만 가능합니다.'. - 빨강
+        const fileName = document.getElementById("fileName");
+
+        // document.getElementById('btn').addEventListener('click',checkImage);
+
+        function checkImage(){
+            let str = fileName.value.match(/\.(jpg|gif|png|bmp|jpeg)$/i)
+                ?'<span style="color:green">이미지파일입니다.</span>'
+                :'<span style="color:red">이미지파일만 가능합니다.</span>';
+            document.getElementById('printResult').innerHTML = str;            
+        }
+
+        // validation
+        // 확장자 (가능), 불가능 확장자, 사이즈 ...
+        function imageValid(imageFile){
+            const regExp = /\.(jpg|gif|png|bmp|jpeg)$/i;
+            if(imageFile.match(regExp)){
+                return true;
+            }
+            return false;
+        }
+
+        document.getElementById('btn').addEventListener('click',()=>{
+            const fileName = document.getElementById("fileName").value;
+
+            let imgTrue = '<span style="color:green">이미지파일입니다.</span>';
+            let imgFalse = '<span style="color:red">이미지파일만 가능합니다.</span>';
+
+            document.getElementById("printResult").innerHTML =
+                imageValid(fileName)?imgTrue:imgFalse;
+        });
+
+    </script>
+</body>
+</html>

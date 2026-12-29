@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button id="btn">set 출력(random)</button>
+    <h1 id="printResult"></h1>
+
+    <script>
+        // set을 생성하고, 1~10 까지 랜덤수 5개를 채워서 출력 (중복x)
+        // 얕은 복사(shallow copy) : 원본 객체의 주소를 복사하여 => 같은 주소 사용
+        // 깊은 복사(deep copy) : 실제 데이터를 모두 복사하여 원본과 완전히 분리된
+        // 독립된 객체를 생성하는 방식 (주소 다른주소 사용)
+        // 얕은 복사 -spread operator (스프레드 연산자, 전개구문, ...)
+
+
+        document.getElementById("btn").addEventListener('click',setRandom);
+        
+        function setRandom(){
+            const set = new Set();
+            let str = '';
+
+            while(set.size<5){
+                set.add(Math.floor(Math.random()*10)+1);
+            }
+            set.forEach(v => str+=`  ${v}  `);
+
+            // 배열은 값이 나오는데, set은 [Object Set] 으로 출력
+            // document.getElementById("printResult").innerText = str;
+            
+            // 2. 배열로 변환
+            // 얕은 복사 / 깊은 복사
+            const array = [...set];
+            // document.getElementById("printResult").innerText = array;
+            
+            // 얕은 복사 = Array.from(객체) 메서드 이용
+            // 유사배열 객체나 이터러블한 객체를 얕은 복사하여 새로운 배열로 생성
+            const array2 = Array.from(set);
+            // document.getElementById("printResult").innerText = array;
+            
+            // 깊은복사
+            const array3 = []; // 메모리에 새 주소로 값을 배정
+            set.forEach(v => array3.push(v));
+            // document.getElementById("printResult").innerText = array3;
+            
+            // 깊은복사 - structuredClone (깊은 복사만... 배열로 변경 x)
+            const array4 = Array.from(structuredClone(set));
+            document.getElementById("printResult").innerText = array4;
+
+        }
+
+    </script>
+</body>
+</html>

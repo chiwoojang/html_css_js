@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>
+        배열의 정렬(sort) : 배열의 정렬은 문자기반으로 정렬이 됨.
+    </h1>
+    <!-- 
+        array.sort() : 문자기준 오름차순 정렬 (ascending)
+        array.reverse() : 문자기준 역정렬 (descending)
+        - 배열할 원소의 값이 숫자일 경우
+          콜백함수 이용하여 내부 연산기법을 이용
+        array.sort(function(a,b){return a-b}) : 오름차순 
+        array.sort(function(a,b){return b-a}) : 내림차순
+    -->
+    <script>
+        const numArray = [1,11,7,8,53,41,8,17,6,1,5,9,2,4];
+        const strArray = ['a','r','t','er','23','q','d','t'];
+
+        console.log(numArray.sort());  // 숫자를 텍스트화 해서 정렬
+        console.log(numArray.reverse()); // 숫자를 텍스트화 해서 정렬
+
+        console.log(strArray.sort()); // O
+        console.log(strArray.reverse()); // O
+
+        console.log("--------------------------");
+
+        // 숫자정렬
+        numArray.sort(function(a,b){
+            return a-b;
+        })
+        console.log(numArray);
+
+        numArray.sort((a,b)=> b-a);
+        console.log(numArray);
+
+        console.log("--------------------");
+
+        const cars = [
+            {type:'BMW' ,year:2025},
+            {type:'Volvo' ,year:2023},
+            {type:'Audi' ,year:2021}           
+        ];
+        // 연도기준으로  오름차순 정렬 (year)
+        cars.sort((a,b)=>{
+            //a,b는 object 타입 a.type / a.year
+            return a.year - b.year;
+        });
+        console.log(cars);
+
+        // 차종을 기준으로 오름차순 정렬 (type)
+        // 문자는 대소비교가 안되기 때문에 
+        // java =>compareTo => a.compareTo(b):오름차순 / b.compareTo(a) : 내림차순
+        // js => localeCompare => a.localeCompare(b):오름차순 / b.localeCompare(a) : 내림차순
+
+        cars.sort((a,b)=>{
+            return a.type.localeCompare(b.type);
+        });
+        console.log(cars);
+
+        // myArr 배열을 생성하여 1~100 범위의 랜덤수를 6개 생성하여 저장 => 출력
+        // 오름차순 정렬 => 출력
+        const myArr = [];
+
+        // push() myArr[i]=값 두가지 방식
+        for(let i=0; i<6; i++){
+            myArr.push(Math.floor(Math.random()*100)+1);
+        }
+        console.log(myArr);
+        myArr.sort((a,b)=> a-b);
+        console.log(myArr);
+        myArr.forEach(n=>console.log(n));
+
+        // object 정렬
+        const user =[
+            {name:'신형만',age:43},
+            {name:'짱구',age:5},
+            {name:'봉미선',age:39},
+            {name:'짱아',age:3},
+            {name:'흰둥이',age:10}
+        ];
+
+        // 이름순 오름차순 => 출력
+        user.sort((a,b)=>{
+            return a.name.localeCompare(b.name);
+        });
+        console.log(user);
+        user.forEach(n=>console.log(n));
+        
+
+
+        const user2 = structuredClone(user);  // 깊은 복사 
+        // 나이순 내림차순 => 출력
+        user2.sort((a,b)=>{
+            return b.age-a.age;
+        }).forEach(n=>console.log(n));
+        
+
+        // 깊은 복사 : structuredClone
+        // const deep = struturedClone(original);
+        
+
+        
+        
+        
+
+        
+        
+    </script>
+</body>
+</html>

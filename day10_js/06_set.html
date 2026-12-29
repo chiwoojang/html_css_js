@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>
+        set : js에서 데이터 타입의 확장 개념
+    </h1>
+    <!-- 
+        set : 중복 불가능 => index 없음
+        - 보통 중복제거용도로 사용
+
+        new Set()  / new Set(array) : set 객체 생성, 초기화
+
+        - setMethod
+        - set.add(value) : 데이터 추가
+        - set.delete(value) : 데이터 삭제
+        - set.has(value) : 값의 존재 여부 true/false
+        - set.foEach(callback function) : set 순환
+        - set.keys() / set.entries() / set.values() => setIterator 형식
+        - set.size
+        - set.clear() set 지우기
+
+    -->
+
+    <script>
+        const set = new Set(['html','css','js','react','node','html','css']);
+        console.log(set);
+        set.add('java');  // 요소 추가
+        console.log(set);
+        set.delete('java'); // 요소 삭제
+        console.log(set);
+
+        console.log(set.size);
+        
+        set.forEach(v => console.log(v));
+        
+        // value, index 같은 값으로 채워짐
+        set.forEach((v,i,a)=>{
+            console.log(v,i,a);
+        });
+
+        set.clear();
+        console.log(set);
+        
+
+    </script>
+</body>
+</html>
