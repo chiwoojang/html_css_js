@@ -93,7 +93,8 @@
             }
 
             // document.getElementById('printResult').innerText = arrMatch + "/" + matchCount + (prize=='꽝'?"꽝입니다!!":"축 "+prize+"~!!");
-            document.getElementById('printResult').innerText = (prize=='꽝'?"꽝입니다!!":"축 "+prize+"~!!") + `  (${arrMatch.sort((a,b)=>a-b)})`;
+            document.getElementById('printResult').innerText 
+               = (prize=='꽝'?"꽝입니다!!":"축 "+prize+"~!!") + `  (${arrMatch.sort((a,b)=>a-b)})`;
 
         }
 

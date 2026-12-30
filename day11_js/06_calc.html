@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .container{
+            width: 300px;
+            margin: 50px auto;
+        }
+        .container>h1{
+            background-color: aquamarine;
+            text-align: end;
+        }
+        .container>.area{
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            gap : 10px;
+        }
+        .container>.area>.c{
+            grid-column: span 4;
+        }
+        .container>.area>button{
+            padding: 20px;
+            font-size: 18px;
+            /* border: 1px solid black; */
+            border-radius: 20px;
+            box-shadow: 0px 0px 5px rgb(230, 195, 195);
+        }
+
+
+    </style>
+</head>
+<body>
+    <!-- 
+        계산기
+    -->
+    <div class="container">
+        <h1 id="printResult">0</h1>
+        <div class="area">
+            <button type="button" value="7">7</button>
+            <button type="button" value="8">8</button>
+            <button type="button" value="9">9</button>
+            <button type="button" value="+">+</button>
+            
+            <button type="button" value="4">4</button>
+            <button type="button" value="5">5</button>
+            <button type="button" value="6">6</button>
+            <button type="button" value="-">-</button>
+            
+            <button type="button" value="1">1</button>
+            <button type="button" value="2">2</button>
+            <button type="button" value="3">3</button>
+            <button type="button" value="*">*</button>
+            
+            <button type="button" value=".">.</button>
+            <button type="button" value="0">0</button>
+            <button type="button" value="=">=</button>
+            <button type="button" value="/">/</button>
+            
+            <button type="button" value="c" class="c">C</button>
+        </div>
+    </div>
+    <script>
+        let result = 0;
+        let setNum = '';
+        let cntCalc = 0;
+        let strProcess = '';
+        const printResult = document.getElementById('printResult');
+
+        document.querySelector('.container').addEventListener('click',(e)=>{
+            // 여러 영역에 이벤트를 씌울 때 이벤트 객체 인지된 객체를 매개변수로 받음
+            // console.log('click 이벤트 적용중....');
+            // console.log(e.target);  // 클릭한 객체
+            // console.log(e.target.value); // 클릭한 객체에 붙어 있는 속성
+            
+            let btnValue = e.target.value;
+
+            // value가 없는 부분 (버튼이 아닌 부분) == undefined
+            if(btnValue== undefined) return;
+
+            // btnValue 숫자 / 기호 
+            
+            if(!isNaN(btnValue)||btnValue=='.'){
+                setNum += btnValue;
+                console.log(setNum);
+                
+            }else if(btnValue!='=' && btnValue != 'c'){
+                console.log("연산자 클릭");
+                // 뒷 숫자와의 연산 수행
+                
+                console.log(cntCalc);
+                
+                if(cntCalc==0){
+                    // result = Number(setNum);
+                    result = printResult.innerText;
+                    cntCalc++;
+                    setNum='';
+                    strProcess = result;
+                }else{
+                    result = calculate(result,Number(setNum),btnValue);
+                    // setNum 초기화
+                    //console.log('in');
+                    printResult.innerText = result;
+                    cntCalc = 0;  
+                    setNum = '';
+                    strProcess = result;
+                    return;                  
+                    
+                    // console.log(result);
+                    
+                    
+                    // 결과값 출력
+                    // strProcess = result;
+                    // document.getElementById('printResult').innerText = result;
+                    // cntCalc = 0;
+                    // return;
+                }
+                // setNum='';
+                // cntCalc++;
+                // console.log(cntCalc);
+                
+                // console.log(result);
+                                
+                
+            }else if(btnValue=='='){
+                console.log('= 결과 클릭');
+                
+                // 결과값 출력
+                document.getElementById('printResult').innerText = result;
+
+                // 결과값 출력 후 result, setNum 값들 초기화 함.
+
+                result = 0;                
+                setNum = '';
+                strProcess = '';
+
+                return;
+                
+            }else{
+                console.log('클리어 클릭');
+                
+                // 모든 화면들 초기화
+                location.reload();
+            }
+
+            // 연산과정 출력   
+            strProcess += btnValue;         
+            printResult.innerText = strProcess;
+
+            
+        });
+
+        function calculate(num1,num2,op){
+            let result = 0;
+            switch(op){
+            case '+' : result=num1+num2;break;
+            case '-' : result=num1-num2;break;
+            case '*' : result=num1*num2;break;
+            case '/' : result=num1/num2;break;
+            default:break;
+            }
+            return result;
+        }
+    </script>
+</body>
+</html>

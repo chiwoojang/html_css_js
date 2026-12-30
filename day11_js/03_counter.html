@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .counter{
+            border: 1px solid gray;
+            width: 80px;
+            display: flex;
+            justify-content: space-between;
+            background-color: rgb(235, 234, 234);
+            border-radius: 3px;
+        }
+        .counter span{
+            display: inline-block;
+            /* width : calc(100%) */
+            /* width: 20px; */
+            /* border: 1kpx solid gray; */
+            text-align: center;
+        }
+        .counter button{
+            width: 25px;
+        }
+
+        .counter .button{
+            width: 25px;
+            height: 30px;
+            text-align: center;
+            align-content: center;
+            box-sizing: border-box;
+            /* border: 1px solid black; */
+        }
+
+        .counter .decre2{
+            border-right: 1px solid gray;
+        }
+
+        .counter .incre2{
+            border-left: 1px solid gray;
+        }
+
+        .counter .incre2:hover{
+            background-color: rgb(168, 167, 167);
+        }
+
+        .counter .incre2:active{
+            box-shadow: -1px -1px 2px black;
+        }
+
+        .counter .counter2{
+            align-content: center;
+        }
+
+        h1>span{
+            display: none;
+        }
+
+
+
+    </style>
+</head>
+<body>
+    <!-- 
+        button 2개 준비
+        - 0 +
+
+        + => 1씩 증가 (5까지만 증가)
+        1 => 1씩 감소 (값이 0이면 더 이상 감소X)
+    -->
+    <div class="counter">
+        <button id="decre"> - </button>
+        <span id="count">0</span>
+        <button id="incre"> + </button>
+    </div>
+    <h1 id="h1">
+        보이는 글자 <span> 안보이는 글자</span>
+    </h1>
+    
+    <div class="counter">
+        <div class="button decre2"> - </div>
+        <div class="count2" id="count2">0</div>
+        <div class="button incre2" id="incre2"> + </div>
+    </div>
+    <script>
+        // display : none (화면에서 안보이게 설정)
+        // innerText <>값을 가져올 때 </> : 보여지는 글자만 가져옴
+        // textContent : 태그 안쪽 글자를 가져옴 (안보여지는 글자도 가져옴)
+        // innerHTML : display:none 인 태그도 같이 포함
+
+        const h1 = document.getElementById('h1');
+        console.log(h1.innerText);
+        console.log(h1.textContent);
+        console.log(h1.innerHTML);
+        
+        
+
+        
+        
+        document.getElementById("decre").addEventListener('click',()=>{
+            const count = document.getElementById("count");
+            let countV = Number(count.innerText);
+            
+            if(countV <= 0){
+                // alert('더 뺄 수 없어요');
+                return;
+            }
+            countV--;
+            count.innerText = countV;
+        });
+        
+        document.getElementById("incre").addEventListener('click',()=>{            
+            const count = document.getElementById("count");
+            let countV = Number(count.innerText);
+            
+            if(countV >= 5){
+                // alert('더 주문할 수 없어요');
+                return;
+            }
+            countV++;
+            count.innerText = countV;
+        });
+
+        document.getElementById("incre2").addEventListener('click',()=>{
+            
+            const count = document.getElementById("count2");
+            let countV = Number(count.innerText);
+            
+            if(countV >= 5){
+                alert('더 주문할 수 없어요');
+                return;
+            }
+            countV++;
+            count2.innerText = countV;
+        });        
+
+
+    </script>
+</body>
+</html>
