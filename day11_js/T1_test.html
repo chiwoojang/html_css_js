@@ -7,9 +7,32 @@
 </head>
 <body>
     <script>
-        let str="<li> 국어 : 45 </li>"
-        str = str.replace(/(?<=국어\s*:\s*)\d+/, '90');
+        let str="0.30000000000000004"
+        str = str.replace(/(?<=\.\d+00)0+\d/,'');
         console.log(str);
+
+        function numFixed(num){
+            let strNum = num.toString();
+            let idxDot = strNum.indexOf('.');
+            return idxDot==-1?0:(strNum.length-idxDot-1);
+        }
+
+        // console.log(numFixed(2));
+
+        function strNumFixed(strNum){
+            let idxDot = strNum.indexOf('.');
+            return idxDot==-1?0:(strNum.length-idxDot-1);
+        }
+        console.log(strNumFixed('2.34'));
+
+        function cutFixed(num,len){
+            return Math.trunc(num*Math.pow(10,len))/Math.pow(10,len);
+        }
+        console.log(cutFixed(1.235,2));
+
+        
+        
+
         
     </script>
 </body>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .right{
+            background-color: greenyellow;
+        }
+        .wrong{
+            background-color: rgb(233, 197, 197);
+        }
+    </style>
+</head>
+<body>
+    <h1>구구단 게임</h1>
+    <fieldset>
+        <button id="questionBtn">구구단 문제 출제</button>
+        <ol id="ol"></ol>
+
+        <button id="compareBtn">정답 확인</button>
+        <h3 id="printResult"></h3>  
+    </fieldset>
+
+    <script>
+        // 구구단 문제 출제 버튼 클릭 시 구구단 10문제 출제
+        // input 정답을 써서 정답확인 버튼을 클릭 시 O X 확인
+
+        // 정답이 미리 가지고 있어야 함. [] or {}
+
+        // 정답확인 버튼은 한 문제에 한번만 누를 수 있게 설정
+        // 버튼 disabled => 객체명.disabled = true;
+        // const gugu ={
+        //     firstNum:'',
+        //     secondNum : '',
+        //     solution:''
+        // }
+        const guguArray = [];
+
+        document.getElementById('questionBtn').addEventListener('click',()=>{
+            guguArray.splice(0);
+            let str = '';
+            for(let i=0;i<10;i++){
+                let num1 = Math.floor(Math.random()*8) + 2;
+                let num2 = Math.floor(Math.random()*9) + 1;
+                let result = num1 * num2;
+
+                guguArray.push(result);
+
+                str += `<li> ${num1} * ${num2} : <input type="text" id="q${i}"></li>`;
+            }
+            document.getElementById('ol').innerHTML = str;
+            console.log(guguArray);
+            document.getElementById('compareBtn').disabled=false;
+            
+        });
+
+        document.getElementById('compareBtn').addEventListener('click',()=>{
+
+            let cntRight = 0;
+            for(let i=0;i<10;i++){
+                const iBox = document.getElementById(`q${i}`);
+                let answer = iBox.value;
+                if(answer==guguArray[i]){
+                    cntRight++;
+                    iBox.value += "O";
+                    iBox.className = "right";
+                } else {
+                    iBox.value += "X";
+                    iBox.className = "wrong"
+                }
+                console.log(guguArray[i] + ":" +  answer);
+                
+            }
+            console.log(cntRight);
+
+            document.getElementById('printResult').innerText = `정답개수 : ${cntRight} | 정답률 : ${cntRight/10*100} %`;
+            document.getElementById('compareBtn').disabled=true;
+            
+
+        });
+
+    </script>
+</body>
+</html>

@@ -8,10 +8,16 @@
         .container{
             width: 300px;
             margin: 50px auto;
+            background-color: rgb(200, 206, 200);
+            padding: 20px;
+            border-radius: 20px;
         }
         .container>h1{
             background-color: aquamarine;
             text-align: end;
+            border-radius: 10px;
+            box-sizing: border-box;
+            padding : 0 20px 0 20px;
         }
         .container>.area{
             display: grid;
@@ -28,9 +34,7 @@
             border-radius: 20px;
             box-shadow: 0px 0px 5px rgb(230, 195, 195);
         }
-
-
-    </style>
+    </style> 
 </head>
 <body>
     <!-- 
@@ -63,11 +67,13 @@
         </div>
     </div>
     <script>
+        
         let result = 0;
         let setNum = '';
-        let cntCalc = 0;
-        let strProcess = '';
+        let op = undefined;
+        let blnCheck=false;
         const printResult = document.getElementById('printResult');
+
 
         document.querySelector('.container').addEventListener('click',(e)=>{
             // 여러 영역에 이벤트를 씌울 때 이벤트 객체 인지된 객체를 매개변수로 받음
@@ -80,77 +86,107 @@
             // value가 없는 부분 (버튼이 아닌 부분) == undefined
             if(btnValue== undefined) return;
 
-            // btnValue 숫자 / 기호 
+            // 0xxx 숫자 앞에 0 없애기
+            function numberCheck(value){
+                let regExp = /^0\d?$/;
+                return regExp.test(value);
+            }
+            // .을 찍고 시작하면 0.XXX 으로 시작하도록
+            function zeroStart(value){
+                let regExp = /^\.$/;
+                return regExp.test(value);
+            }
+            // console.log(zeroStart('.'));
             
-            if(!isNaN(btnValue)||btnValue=='.'){
-                setNum += btnValue;
-                console.log(setNum);
+            
+            
+            // btnValue 숫자 / 기호 
+            if((!isNaN(btnValue)||btnValue=='.')){
+                // 숫자와 . 으로 숫자입력이 지속될 때
+                if(blnCheck){
+                    // = 클릭 후 숫자 입력 시 초기화
+                    reset();
+                    blnCheck=false;
+                }
+                let newNum = setNum + btnValue;
+                // console.log(newNum);
+                
+                if(zeroStart(newNum)){
+                    setNum = '0';
+                    newNum = '0.';
+                    // console.log(setNum);                    
+                }
+
+                if(isNaN(newNum)){
+                    return;
+                }
+
+                if(numberCheck(newNum)){
+                    setNum = btnValue;
+                    console.log("here");
+                    
+                }else{
+                    setNum += btnValue;
+                }
+                // console.log(setNum); 
+                               
                 
             }else if(btnValue!='=' && btnValue != 'c'){
                 console.log("연산자 클릭");
-                // 뒷 숫자와의 연산 수행
-                
-                console.log(cntCalc);
-                
-                if(cntCalc==0){
-                    // result = Number(setNum);
-                    result = printResult.innerText;
-                    cntCalc++;
-                    setNum='';
-                    strProcess = result;
+                if(op==undefined||blnCheck){
+                    // result = Number(printResult.innerText);
+                    result = parseFloat(printResult.innerText);
+                    blnCheck=false;
                 }else{
-                    result = calculate(result,Number(setNum),btnValue);
-                    // setNum 초기화
-                    //console.log('in');
-                    printResult.innerText = result;
-                    cntCalc = 0;  
-                    setNum = '';
-                    strProcess = result;
-                    return;                  
                     
-                    // console.log(result);
-                    
-                    
-                    // 결과값 출력
-                    // strProcess = result;
-                    // document.getElementById('printResult').innerText = result;
-                    // cntCalc = 0;
-                    // return;
+                    try{
+                        // result = calculate(result,Number(setNum),op);
+                        // result = calculate(result,parseFloat(setNum),op);
+                        result = fixedResult(result,setNum,op);
+                                                                      
+                        // console.log(result);
+                    }catch(error){                        
+                        printResult.innerText = error.message;
+                        reset();
+                        return;
+                    }
                 }
-                // setNum='';
-                // cntCalc++;
-                // console.log(cntCalc);
-                
-                // console.log(result);
-                                
+                op = btnValue;
+                setNum = '';
                 
             }else if(btnValue=='='){
-                console.log('= 결과 클릭');
-                
-                // 결과값 출력
-                document.getElementById('printResult').innerText = result;
+                // console.log('= 결과 클릭');
+                    try{
+                        // result = calculate(result,Number(setNum),op);
+                        // result = calculate(result,cutFixed(parseFloat(setNum),fix),op);
+                        result = fixedResult(result,setNum,op);
+                        printResult.innerText = result;
+                        blnCheck=true;
+                        return;
+                    }catch(error){                        
+                        printResult.innerText = error.message;
+                        reset();
+                        return;
+                    }
 
-                // 결과값 출력 후 result, setNum 값들 초기화 함.
-
-                result = 0;                
-                setNum = '';
-                strProcess = '';
-
-                return;
-                
             }else{
                 console.log('클리어 클릭');
                 
                 // 모든 화면들 초기화
-                location.reload();
+                reset();
+                printResult.innerText = 0;
+                return;
             }
 
-            // 연산과정 출력   
-            strProcess += btnValue;         
-            printResult.innerText = strProcess;
-
-            
+            // // 연산과정 출력   
+            printResult.innerText = op==undefined?setNum:`${result} ${op} ${setNum}`;
         });
+
+        function reset(){
+            result = 0;
+            setNum = '';
+            op = undefined;
+        }
 
         function calculate(num1,num2,op){
             let result = 0;
@@ -158,11 +194,57 @@
             case '+' : result=num1+num2;break;
             case '-' : result=num1-num2;break;
             case '*' : result=num1*num2;break;
-            case '/' : result=num1/num2;break;
-            default:break;
+            case '/' : 
+            
+            if(num2==0){
+                // console.log(num2);
+                throw new Error('0으로 나눌 수 없음');
+                return;
+                }
+                result=num1/num2;break;
+            default: 0;break;
             }
             return result;
         }
-    </script>
+
+        // 소수점 자리수
+        function numFixed(num){
+            let strNum = num.toString();
+            let idxDot = strNum.indexOf('.');
+            return idxDot==-1?0:(strNum.length-idxDot-1);
+        }  
+        
+        function opNumFixed(num1,num2,op){
+            let numF = 0;
+            let fix1 = numFixed(num1);
+            let fix2 = numFixed(num2);
+            switch(op){
+            case '+' : numF=Math.max(fix1,fix2);break;
+            case '-' : numF=Math.max(fix1,fix2);break;
+            case '*' : numF=fix1+fix2;break;
+            case '/' : numF=Math.max(fix1,fix2)+1;break;
+            default: numF=0;break;
+            }
+            return numF;            
+        }
+
+        function strNumFixed(strNum){
+            let idxDot = strNum.indexOf('.');
+            return idxDot==-1?0:(strNum.length-idxDot-1);
+        } 
+        function cutFixed(num,len){
+            return Math.trunc(num*Math.pow(10,len))/Math.pow(10,len);
+        }  
+        
+        function fixedResult(num1,strNum2,op){
+            let f1 = numFixed(num1);
+            let f2 = strNumFixed(strNum2);
+            let num2 = cutFixed(Number(strNum2),f2);
+            let opF = opNumFixed(num1,num2,op);
+            let result = calculate(num1,num2,op);
+            return cutFixed(result,opF);
+        }
+    </script>      
+
 </body>
 </html>
